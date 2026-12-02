@@ -314,12 +314,12 @@ loss = cfm_loss + 50 * <span class="f">lolip_penalty</span>(v, x_t, t, obs)  <sp
   <!-- 11 -->
   <section class="slide full" id="insights" data-title="Insights">
     <div class="insights">
-      <h2 data-a style="--d:1">What we learned.</h2>
-      <div class="row" data-a style="--d:2"><div class="k">01</div><div class="v">Flow matching trains policies that are highly <b>contractive</b>: very different noises lead to almost the same action, so searching in noise space reaches only a narrow set of actions.</div></div>
-      <div class="row" data-a style="--d:3"><div class="k">02</div><div class="v">Inverting such a policy <b>expands</b> by the same factor, so demonstrations of different tasks land in overlapping regions of noise space and a noise policy cannot tell them apart.</div></div>
-      <div class="row" data-a style="--d:4"><div class="k">03</div><div class="v">Limiting how much each denoising step can contract fixes both. With <b class="pk">LoLip</b>, action spread on LIBERO-Goal is about twice as large, and the mug and bowl tasks in Isaac Lab separate in noise space.</div></div>
-      <div class="row" data-a style="--d:5"><div class="k">04</div><div class="v">The cost is lower success when the base policy samples its noise without steering, 70% instead of 86% on LIBERO-90. A DSBC noise policy recovers most of it, reaching 85%.</div></div>
-      <div class="row" data-a style="--d:6"><div class="k">05</div><div class="v">Every steering method we tested works better on a LoLip base: supervised steering (64% vs. 39%), RL in noise space, real-world RL (90% vs. 20%), and test-time guidance on OGBench.</div></div>
+      <h2 data-a style="--d:1">What are the key insights?</h2>
+      <div class="row" data-a style="--d:2"><div class="k">01</div><div class="v">Flow matching fits the action distribution but leaves the noise → action map unconstrained, and the learned map is strongly <b>contractive</b>: many singular values of ∂<i>a</i>/∂<i>z</i> are near zero.</div></div>
+      <div class="row" data-a style="--d:3"><div class="k">02</div><div class="v">Contraction starves learning in noise space of signal. Along contracted directions the latent value <i>Q</i>(<i>s</i>, <i>F</i>(<i>z</i>, <i>s</i>)) is nearly flat, so RL exploration and gradients through the flow, including test-time guidance <i>M</i><sup>⊤</sup>∇<i>Q</i>, carry almost no information.</div></div>
+      <div class="row" data-a style="--d:4"><div class="k">03</div><div class="v">The inverse map <b>expands</b> by the reciprocal factors. Small variations between demonstrations are amplified when they are mapped back to noise, so the noises of different behaviors intermix and supervised steering regresses onto an entangled target.</div></div>
+      <div class="row" data-a style="--d:5"><div class="k">04</div><div class="v"><b class="pk">LoLip</b> lower-bounds the stretch of each denoising step along random directions. Since the per-step bounds multiply, the whole flow contracts no direction by more than a factor <i>T</i>, which keeps the map and its inverse well conditioned.</div></div>
+      <div class="row" data-a style="--d:6"><div class="k">05</div><div class="v">A well-conditioned map keeps distinct noises distinct and separates behaviors in noise space. The price is a wider action spread under unsteered Gaussian noise, which steering in noise space largely recovers.</div></div>
     </div>
   </section>
 
