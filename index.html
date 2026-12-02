@@ -298,7 +298,7 @@ loss = cfm_loss + 50 * <span class="f">lolip_penalty</span>(v, x_t, t, obs)  <sp
   <section class="slide tpl" style="--ar:1.16" id="bptt" data-title="BPTT">
     <header class="tpl-head">
       <h2 data-a style="--d:1">Result: LoLip improves <b>test-time guidance (BPTT)</b>.</h2>
-        <p class="lede" data-a style="--d:2">OGBench, 5 tasks each in Scene and Puzzle 4x4. A flow policy is trained for each task, then frozen. At test time, a critic steers its actions by backpropagating through the denoising steps.</p>
+        <p class="lede" data-a style="--d:2">We evaluate on five tasks from each of the OGBench Scene and Puzzle 4x4 environments. A flow policy is trained for each task and then frozen. At test time, a critic steers its actions by backpropagating through the denoising steps.</p>
         <p class="lede" data-a style="--d:3">Success rate over the five tasks of each environment: Scene, LoLip 86.9% and Vanilla CFM 74.7%; Puzzle 4x4, LoLip 39.3% and Vanilla CFM 28.7%.</p>
     </header>
     <div class="tpl-body" data-a style="--d:4">
