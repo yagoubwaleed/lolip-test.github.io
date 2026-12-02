@@ -314,11 +314,12 @@ loss = cfm_loss + 50 * <span class="f">lolip_penalty</span>(v, x_t, t, obs)  <sp
   <!-- 11 -->
   <section class="slide full" id="insights" data-title="Insights">
     <div class="insights">
-      <h2 data-a style="--d:1">Shape the noise → action map during pretraining.</h2>
-      <div class="row" data-a style="--d:2"><div class="k">PROBLEM</div><div class="v">Standard flow policies are highly <b>contractive</b>: moving the noise barely moves the action, which hurts both RL and supervised steering in latent space.</div></div>
-      <div class="row" data-a style="--d:3"><div class="k">CAUSE</div><div class="v">Flow matching fits the action distribution but never shapes the <b>noise → action map</b>.</div></div>
-      <div class="row" data-a style="--d:4"><div class="k">FIX</div><div class="v"><b class="pk">LoLip</b> lower-bounds the singular values of each denoising step's Jacobian, which lower-bounds the stretch of the whole flow.</div></div>
-      <div class="row" data-a style="--d:5"><div class="k">RESULT</div><div class="v">A <b>less contractive</b> forward map and <b>more stable inversion</b> give better supervised steering (DSBC) and latent-space RL (DSRL).</div></div>
+      <h2 data-a style="--d:1">What we learned.</h2>
+      <div class="row" data-a style="--d:2"><div class="k">01</div><div class="v">Flow matching trains policies that are highly <b>contractive</b>: very different noises lead to almost the same action, so searching in noise space reaches only a narrow set of actions.</div></div>
+      <div class="row" data-a style="--d:3"><div class="k">02</div><div class="v">Inverting such a policy <b>expands</b> by the same factor, so demonstrations of different tasks land in overlapping regions of noise space and a noise policy cannot tell them apart.</div></div>
+      <div class="row" data-a style="--d:4"><div class="k">03</div><div class="v">Limiting how much each denoising step can contract fixes both. With <b class="pk">LoLip</b>, action spread on LIBERO-Goal is about twice as large, and the mug and bowl tasks in Isaac Lab separate in noise space.</div></div>
+      <div class="row" data-a style="--d:5"><div class="k">04</div><div class="v">The cost is lower success when the base policy samples its noise without steering, 70% instead of 86% on LIBERO-90. A DSBC noise policy recovers most of it, reaching 85%.</div></div>
+      <div class="row" data-a style="--d:6"><div class="k">05</div><div class="v">Every steering method we tested works better on a LoLip base: supervised steering (64% vs. 39%), RL in noise space, real-world RL (90% vs. 20%), and test-time guidance on OGBench.</div></div>
     </div>
   </section>
 

@@ -351,7 +351,7 @@ button.btn { font: inherit; font-size: 13px; cursor: pointer; }
 .legend span { display: inline-flex; align-items: center; gap: 8px; cursor: default; white-space: nowrap; }
 .legend svg { width: 22px !important; height: 8px; display: inline-block !important; }
 .insights { display: grid; gap: 0; max-width: 920px; margin: 0 auto; width: 100%; }
-.insights .row { display: grid; grid-template-columns: 150px 1fr; gap: 28px; padding: 20px 0; border-top: 1px solid var(--hair); }
+.insights .row { display: grid; grid-template-columns: 40px 1fr; gap: 20px; padding: 20px 0; border-top: 1px solid var(--hair); }
 .insights .row:last-child { border-bottom: 1px solid var(--hair); }
 .insights .k { font-family: "Geist Mono", monospace; font-size: 12.5px; letter-spacing: .1em; color: var(--pink); padding-top: 6px; }
 .insights .v { font-size: clamp(16px, 1.4vw, 20px); line-height: 1.38; letter-spacing: -.02em; color: var(--ink); }
