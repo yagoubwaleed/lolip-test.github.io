@@ -445,3 +445,13 @@ h1, h2 { text-wrap: balance; }
 .ref .ic { --w: 8.5px; --h: 8.5px; margin-left: 1px; vertical-align: 0px; }   /* after a space: 5px from the text, centred on the capitals */
 .btn, .sbtn, .nbtn { gap: 4px; }
 .btn .ic.out, .nbtn .ic.out { transform: translateY(.3px); }   /* measured: otherwise 0.3px above the capitals' centre */
+
+/* vertical deck (<html class="vflow">, desktop): slides stacked top to bottom, arrows stacked on the right */
+@media (min-width: 961px) {
+  .vflow .track { flex-direction: column; }
+  .vflow .slide { flex: 0 0 100%; height: calc(100vh - var(--nav-h)); }
+  .vflow .arrow { rotate: 90deg; }
+  .vflow .arrow.prev { left: auto; right: 22px; margin-top: -54px; }
+  .vflow .arrow.next { margin-top: 6px; }
+  .vflow .hint .ic.go { rotate: 90deg; }
+}

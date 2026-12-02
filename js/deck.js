@@ -18,6 +18,9 @@
   const prev = document.getElementById("prev"), next = document.getElementById("next");
   const pad = (n) => String(n).padStart(2, "0");
   let cur = -1, lock = false;
+  // <html class="vflow">: slides stack vertically and the deck moves up / down (desktop only)
+  const vertical = () => document.documentElement.classList.contains("vflow") && window.innerWidth > 960;
+  const place = () => (track.style.transform = vertical() ? `translateY(calc(${-cur} * (100vh - var(--nav-h))))` : `translateX(${-100 * cur}vw)`);
   const inited = new Set();
 
   const buttons = slides.map((s, i) => {
@@ -93,7 +96,7 @@
     cur = i;
     const s = slides[i];
     deck.scrollLeft = 0;
-    track.style.transform = `translateX(${-100 * i}vw)`;
+    place();
     s.classList.add("active");
     s.scrollTop = 0;
     buttons.forEach((b, k) => b.setAttribute("aria-current", k === i));
@@ -129,8 +132,9 @@
   document.addEventListener("click", (e) => { const a = e.target.closest(".narr-go"); if (a) { e.preventDefault(); go(cur + 1); } });
   document.addEventListener("keydown", (e) => {
     if (e.target.closest("input, textarea")) return;
-    if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); step(1); }
-    if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); step(-1); }
+    const [fwd, back] = vertical() ? ["ArrowDown", "ArrowUp"] : ["ArrowRight", "ArrowLeft"];
+    if ([fwd, "PageDown", " "].includes(e.key)) { e.preventDefault(); step(1); }
+    if ([back, "PageUp"].includes(e.key)) { e.preventDefault(); step(-1); }
     if (e.key === "Home") go(0);
     if (e.key === "End") go(slides.length - 1);
   });
@@ -155,7 +159,7 @@
     setTimeout(() => (lock = false), 750);
   }, { passive: true });
 
-  window.addEventListener("resize", () => cur >= 0 && placePill());
+  window.addEventListener("resize", () => { if (cur >= 0) { placePill(); place(); } });
 
   const [hid, hb] = location.hash.slice(1).split(":");          // #slide or #slide:build
   const start = Math.max(0, slides.findIndex((s) => s.id === hid));
