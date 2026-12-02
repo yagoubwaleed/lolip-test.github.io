@@ -810,6 +810,16 @@ window.SLIDES = {};
     leave() { stopVid("vPlate"); },
   };
 
+  let bB;
+  SLIDES.bptt = {
+    async init() {
+      const d = await load("ogbench_bptt");
+      bB = barChart(document.getElementById("barsBPTT"), { groups: d.groups, W: 440, yMax: 1.06, yTicks: [0, .25, .5, .75, 1], labels: true });
+    },
+    async enter() { await load("ogbench_bptt"); },
+    build() { bB.play(); },
+  };
+
   let bC;
   SLIDES.cost = {
     async init() {

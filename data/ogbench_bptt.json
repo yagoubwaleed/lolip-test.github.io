@@ -1,0 +1,1 @@
+{"meta":{"sources":["Lipschitz_Regularized_Pretraining_forEfficient_Policy_Finetuning.pdf, Sec. IV-E and Fig. 5 (mean ± over 3 training seeds)"],"exported":"2026-12-02"},"groups":[{"name":"Scene","vanilla":{"mean":0.747,"sd":0.013},"lolip":{"mean":0.869,"sd":0.027}},{"name":"Puzzle 4x4","vanilla":{"mean":0.287,"sd":0.007},"lolip":{"mean":0.393,"sd":0.031}}]}

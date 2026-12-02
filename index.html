@@ -295,6 +295,22 @@ loss = cfm_loss + 50 * <span class="f">lolip_penalty</span>(v, x_t, t, obs)  <sp
     </div>
   </section>
 
+  <section class="slide tpl" style="--ar:1.16" id="bptt" data-title="BPTT">
+    <header class="tpl-head">
+      <h2 data-a style="--d:1">Result: LoLip improves <b>test-time guidance (BPTT)</b>.</h2>
+        <p class="lede" data-a style="--d:2">OGBench, one flow policy per task, trained with and without the LoLip penalty. The penalty is applied only during behavior cloning and never sees a critic or a reward. At test time, a critic guides the frozen policy by backpropagating its gradient through the remaining denoising steps; the critic, sampler and guidance are identical for both.</p>
+        <p class="lede" data-a style="--d:3">Success rate over the five tasks of each environment: Scene, LoLip 86.9% and Vanilla CFM 74.7%; Puzzle 4x4, LoLip 39.3% and Vanilla CFM 28.7%.</p>
+    </header>
+    <div class="tpl-body" data-a style="--d:4">
+      <div class="build" data-label="Success rate with BPTT guidance">
+        <div class="fig-head"><span class="fig-title">Success rate with BPTT guidance</span><span class="fig-ctl"><span class="legend static"><span><i class="sw v"></i>Vanilla CFM</span><span><i class="sw l"></i>LoLip (Ours)</span></span></span></div>
+        <div class="fig-main"><div id="barsBPTT" class="chart-host"></div></div>
+        <p class="scene-status" aria-hidden="true"></p>
+        <div class="cap">OGBench scene-play and puzzle-4x4-play · 5 tasks each, 30 episodes per task · mean over 3 training seeds · error bars: ± over training seeds</div>
+      </div>
+    </div>
+  </section>
+
   <!-- 11 -->
   <section class="slide full" id="insights" data-title="Insights">
     <div class="insights">
