@@ -753,9 +753,9 @@ window.SLIDES = {};
     async init() {
       const d = await load("rl");
       const at = (p, k) => d3.mean(p, (x) => x[k].mean.at(-1));
-      for (const [v, host, leg, name] of [["goal", "curvesGoal", "legGoal", "4 LIBERO-Goal"], ["libero10", "curves10", "leg10", "5 LIBERO-10"]]) {
+      for (const [v, host, leg, name] of [["goal", "curvesGoal", "legGoal", "four LIBERO-Goal"], ["libero10", "curves10", "leg10", "five LIBERO-10"]]) {
         RL[v] = { chart: curvesChart(document.getElementById(host), d.steps, d[v], { legendEl: document.getElementById(leg) }),
-                  text: `Success rate after 500k environment steps, averaged over ${name} tasks: LoLip ${pct(at(d[v], "lolip"), 1)}, Vanilla CFM ${pct(at(d[v], "vanilla"), 1)}.` };
+                  text: `After 500k environment steps, LoLip reaches an average success rate of ${pct(at(d[v], "lolip"), 1)} over the ${name} tasks, compared with ${pct(at(d[v], "vanilla"), 1)} for Vanilla CFM.` };
       }
     },
     async enter() { await load("rl"); },

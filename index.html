@@ -221,7 +221,7 @@ loss = cfm_loss + 50 * <span class="f">lolip_penalty</span>(v, x_t, t, obs)  <sp
     <header class="tpl-head">
       <h2 data-a style="--d:1">Tradeoff: wider action spread lowers base success; <b>DSBC recovers it</b>.</h2>
         <p class="lede" data-a style="--d:2">LoLip keeps each denoising step from contracting, so noises sampled from N(0, I) map to a wider range of actions. The base policy samples its noise from N(0, I) without steering, so some of these actions fall outside the demonstrated motions and more rollouts fail. A noise policy samples only where the demonstrations' noises lie, which removes most of this loss.</p>
-        <p class="lede" data-a style="--d:3">LIBERO-90, 20 tasks, base policies trained with the task instruction. Success rate of the base policy alone: Vanilla CFM 86%, LoLip 70%. With a DSBC noise policy trained on the same demonstrations: 89% and 85%.</p>
+        <p class="lede" data-a style="--d:3">We train base policies on 20 LIBERO-90 tasks with the task instruction. On its own, the base policy succeeds 86% of the time with Vanilla CFM and 70% with LoLip. With a DSBC noise policy trained on the same demonstrations, these rise to 89% and 85%.</p>
     </header>
     <div class="tpl-body" data-a style="--d:4">
       <div class="build" data-anim data-label="Random noises">
@@ -243,8 +243,8 @@ loss = cfm_loss + 50 * <span class="f">lolip_penalty</span>(v, x_t, t, obs)  <sp
   <section class="slide tpl" style="--ar:1.62" id="dsbc" data-title="DSBC">
     <header class="tpl-head">
       <h2 data-a style="--d:1">Result: LoLip improves <b>supervised steering (DSBC)</b>.</h2>
-        <p class="lede" data-a style="--d:2">LIBERO-Goal, 10 tasks. The base policy is trained without the task instruction. A DSBC noise policy, which receives the instruction, chooses the base policy's noise so that it performs the requested task.</p>
-        <p class="lede" data-a style="--d:3">Success rate averaged over the 10 tasks: LoLip 64.3%, Vanilla CFM 38.7%.</p>
+        <p class="lede" data-a style="--d:2">We use the 10 LIBERO-Goal tasks. The base policy is trained without the task instruction. A DSBC noise policy, which receives the instruction, chooses the base policy's noise so that it performs the requested task.</p>
+        <p class="lede" data-a style="--d:3">Averaged over the 10 tasks, LoLip reaches a success rate of 64.3%, compared with 38.7% for Vanilla CFM.</p>
     </header>
     <div class="tpl-body" data-a style="--d:4">
       <div class="build" data-label="Success rate per task">
@@ -283,7 +283,7 @@ loss = cfm_loss + 50 * <span class="f">lolip_penalty</span>(v, x_t, t, obs)  <sp
   <section class="slide tpl" style="--ar:2.7" id="real" data-title="Real World">
     <header class="tpl-head">
       <h2 data-a style="--d:1">Result: real-world RL <b>in under 100 episodes</b>.</h2>
-        <p class="lede" data-a style="--d:2">Bimanual plate insertion with two YAM arms. An RL agent learns from the task reward which noise to give the pretrained base policy. Validation success rate after 96k environment steps: LoLip 90%, Vanilla CFM 20%.</p>
+        <p class="lede" data-a style="--d:2">The task is bimanual plate insertion with two YAM arms. An RL agent learns from the task reward which noise to give the pretrained base policy. After 96k environment steps, LoLip reaches a validation success rate of 90%, compared with 20% for Vanilla CFM.</p>
     </header>
     <div class="tpl-body" data-a style="--d:4">
       <div class="build" data-label="Plate insertion">
@@ -299,7 +299,7 @@ loss = cfm_loss + 50 * <span class="f">lolip_penalty</span>(v, x_t, t, obs)  <sp
     <header class="tpl-head">
       <h2 data-a style="--d:1">Result: LoLip improves <b>test-time guidance (BPTT)</b>.</h2>
         <p class="lede" data-a style="--d:2">We evaluate on five tasks from each of the OGBench Scene and Puzzle 4x4 environments. A flow policy is trained for each task and then frozen. At test time, a critic steers its actions by backpropagating through the denoising steps.</p>
-        <p class="lede" data-a style="--d:3">Success rate over the five tasks of each environment: Scene, LoLip 86.9% and Vanilla CFM 74.7%; Puzzle 4x4, LoLip 39.3% and Vanilla CFM 28.7%.</p>
+        <p class="lede" data-a style="--d:3">Averaged over the five tasks, LoLip reaches a success rate of 86.9% on Scene and 39.3% on Puzzle 4x4, compared with 74.7% and 28.7% for Vanilla CFM.</p>
     </header>
     <div class="tpl-body" data-a style="--d:4">
       <div class="build" data-label="Success rate with BPTT guidance">
