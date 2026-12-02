@@ -192,6 +192,7 @@ b, strong { font-weight: 600; }
 .rw-label.is-lolip { color: var(--pink); }
 .vs-vid { width: 100%; aspect-ratio: 1; overflow: hidden; background: var(--soft); }
 .vs-vid video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rw-ph { width: 100%; height: 100%; box-sizing: border-box; border: 1px dashed var(--axis); background: var(--soft); padding: 10px 12px; font-family: "Geist Mono", monospace; font-size: 11px; color: var(--muted); }
 .rw-chart svg { display: block; width: 100%; height: 100%; overflow: visible; }
 
 /* staggered entrance */

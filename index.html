@@ -240,6 +240,34 @@ loss = cfm_loss + 50 * <span class="f">lolip_penalty</span>(v, x_t, t, obs)  <sp
   </section>
 
   <!-- 08 -->
+  <section class="slide tpl" style="--ar:2.7" id="real" data-title="Real World">
+    <header class="tpl-head">
+      <h2 data-a style="--d:1">Result: LoLip improves <b>real-world finetuning</b>.</h2>
+        <p class="lede" data-a style="--d:2">On plate insertion and tape hand-off, an RL agent learns from the task reward which noise to give the pretrained base policy. On towel folding, a DSBC noise policy is trained from demonstrations to steer a π0.5 base policy.</p>
+        <p class="lede" data-a style="--d:3">On plate insertion, after 96k environment steps, LoLip reaches a validation success rate of 90%, compared with 20% for Vanilla CFM.</p>
+    </header>
+    <div class="tpl-body" data-a style="--d:4">
+      <div class="build" data-label="Plate insertion">
+        <div class="fig-head"><span class="fig-title">Plate insertion</span><span class="fig-ctl"></span></div>
+        <div class="fig-main"><div class="rw-pair"><div class="rw-item"><div class="rw-label">Validation success during RL</div><div id="curveReal" class="rw-chart"></div></div><div class="rw-item"><div class="rw-label">After RL · 5× speed</div><div class="rw-vid" id="rwVid"><video id="vPlate" muted loop playsinline preload="none" poster="media/plate_lolip.jpg" src="media/plate_lolip.mp4"></video></div></div></div></div>
+        <p class="scene-status" aria-hidden="true"></p>
+        <div class="cap">YAM bimanual plate insertion · video: the LoLip policy after RL · curve: validation success rate over RL training, LoLip and Vanilla CFM</div>
+      </div>
+      <div class="build" data-label="Tape hand-off" hidden>
+        <div class="fig-head"><span class="fig-title">Tape hand-off</span><span class="fig-ctl"></span></div>
+        <div class="fig-main"><div class="rw-pair"><div class="rw-item"><div class="rw-label">Validation success during RL</div><div class="rw-chart"><div class="rw-ph"><span>Placeholder · curve</span></div></div></div><div class="rw-item"><div class="rw-label">After RL</div><div class="rw-vid"><div class="rw-ph"><span>Placeholder · video</span></div></div></div></div></div>
+        <p class="scene-status" aria-hidden="true"></p>
+        <div class="cap">Tape hand-off · RL in noise space · results to be added</div>
+      </div>
+      <div class="build" data-label="Towel folding (π0.5)" hidden>
+        <div class="fig-head"><span class="fig-title">Towel folding (π0.5)</span><span class="fig-ctl"></span></div>
+        <div class="fig-main"><div class="rw-pair"><div class="rw-item"><div class="rw-label">Success rate with DSBC</div><div class="rw-chart"><div class="rw-ph"><span>Placeholder · chart</span></div></div></div><div class="rw-item"><div class="rw-label">With DSBC</div><div class="rw-vid"><div class="rw-ph"><span>Placeholder · video</span></div></div></div></div></div>
+        <p class="scene-status" aria-hidden="true"></p>
+        <div class="cap">Towel folding · π0.5 base policy steered with DSBC · results to be added</div>
+      </div>
+    </div>
+  </section>
+
   <section class="slide tpl" style="--ar:1.62" id="dsbc" data-title="DSBC">
     <header class="tpl-head">
       <h2 data-a style="--d:1">Result: LoLip improves <b>supervised steering (DSBC)</b>.</h2>
@@ -280,20 +308,6 @@ loss = cfm_loss + 50 * <span class="f">lolip_penalty</span>(v, x_t, t, obs)  <sp
   </section>
 
   <!-- 10 -->
-  <section class="slide tpl" style="--ar:2.7" id="real" data-title="Real World">
-    <header class="tpl-head">
-      <h2 data-a style="--d:1">Result: real-world RL <b>in under 100 episodes</b>.</h2>
-        <p class="lede" data-a style="--d:2">The task is bimanual plate insertion with two YAM arms. An RL agent learns from the task reward which noise to give the pretrained base policy. After 96k environment steps, LoLip reaches a validation success rate of 90%, compared with 20% for Vanilla CFM.</p>
-    </header>
-    <div class="tpl-body" data-a style="--d:4">
-      <div class="build" data-label="Plate insertion">
-        <div class="fig-head"><span class="fig-title">Plate insertion</span><span class="fig-ctl"></span></div>
-        <div class="fig-main"><div class="rw-pair"><div class="rw-item"><div class="rw-label">Validation success during RL</div><div id="curveReal" class="rw-chart"></div></div><div class="rw-item"><div class="rw-label">After RL · 5× speed</div><div class="rw-vid" id="rwVid"><video id="vPlate" muted loop playsinline preload="none" poster="media/plate_lolip.jpg" src="media/plate_lolip.mp4"></video></div></div></div></div>
-        <p class="scene-status" aria-hidden="true"></p>
-        <div class="cap">YAM bimanual plate insertion · video: the LoLip policy after RL · curve: validation success rate over RL training, LoLip and Vanilla CFM</div>
-      </div>
-    </div>
-  </section>
 
   <section class="slide tpl" style="--ar:1.16" id="bptt" data-title="BPTT">
     <header class="tpl-head">
