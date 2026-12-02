@@ -410,12 +410,15 @@ h1, h2 { text-wrap: balance; }
 @media (max-width: 960px) { .tpl-head h2, .insights h2 { white-space: normal; } }
 
 /* setting slide: equal space above and below the cards, cards scaled to the title */
-.setting-wrap { max-width: 880px; margin: 0 auto; width: 100%; }
+.setting-wrap { max-width: 1240px; margin: 0 auto; width: 100%; }
 .setting-wrap h2 { margin-bottom: 34px; width: max-content; position: relative; left: 50%; transform: translateX(-50%); }   /* centred over the cards even when wider */
-.setting-wrap .diagrams { max-width: none; column-gap: 28px; row-gap: 34px; }
+.setting-wrap .diagrams { max-width: none; grid-template-columns: repeat(3, 1fr); column-gap: 28px; row-gap: 34px; }
+@media (max-width: 960px) { .setting-wrap .diagrams { grid-template-columns: 1fr; } }
 .setting-wrap .problem { margin-top: 0; }
 .setting-wrap .dg { height: min(28vh, 290px); }
 .setting-wrap .dcard { padding: 18px 18px 10px; }
+.setting-wrap .dstep { height: 3em; white-space: normal; }
+.setting-wrap .dcard h3 { padding-right: 84px; }
 
 /* ------------------------------------------------------------------ controls: one system
    all controls are 31px pills with 13px text and the icon after the label; black = the suggested next step or the

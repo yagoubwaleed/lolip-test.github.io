@@ -90,19 +90,26 @@ loss = cfm_loss + 50 * <span class="f">lolip_penalty</span>(v, x_t, t, obs)  <sp
       <div class="diagrams">
         <div class="dcard" data-a style="--d:2">
           <button class="sbtn dplay cue" aria-label="Play the walk-through">Play <i class="ic play"></i></button>
-          <h3>DSRL <span>· noise steering via RL</span></h3>
+          <h3>DSRL <span>· RL in noise space</span></h3>
           <a class="ref" href="https://arxiv.org/abs/2506.15799" target="_blank" rel="noopener">Wagenmaker et al., 2025 <i class="ic out"></i></a>
           <div id="dgDSRL"></div>
           <p class="dstep" aria-live="polite"></p>
         </div>
         <div class="dcard" data-a style="--d:3">
           <button class="sbtn dplay cue" aria-label="Play the walk-through">Play <i class="ic play"></i></button>
-          <h3>DSBC <span>· noise steering via inverted demos</span></h3>
+          <h3>DSBC <span>· BC in noise space</span></h3>
           <a class="ref" href="https://arxiv.org/abs/2606.13675" target="_blank" rel="noopener">Tang et al., 2026 <i class="ic out"></i></a>
           <div id="dgDSBC"></div>
           <p class="dstep" aria-live="polite"></p>
         </div>
-        <p class="problem" data-a style="--d:5"><b>Problem:</b> both work <span class="pk">inefficiently</span>.</p>
+        <div class="dcard" data-a style="--d:4">
+          <button class="sbtn dplay cue" aria-label="Play the walk-through">Play <i class="ic play"></i></button>
+          <h3>BPTT <span>· test-time guidance</span></h3>
+          <a class="ref" href="https://arxiv.org/abs/2606.11087" target="_blank" rel="noopener">Zhou et al., 2026 <i class="ic out"></i></a>
+          <div id="dgBPTT"></div>
+          <p class="dstep" aria-live="polite"></p>
+        </div>
+        <p class="problem" data-a style="--d:5"><b>Problem:</b> all three work <span class="pk">inefficiently</span>.</p>
       </div>
     </div>
   </section>

@@ -335,6 +335,33 @@ window.SLIDES = {};
          `<text class="d-in" style="--i:7;font-size:21px;fill:var(--box-pink-edge);paint-order:stroke;stroke:var(--bg)" stroke-width="10" x="${(sx + LX) / 2 + 60}" y="${LY}">RL training</text>`, "5.1");
     return `<svg class="dg" viewBox="0 0 ${W} ${H}">${p}</svg>`;
   }
+  // test-time guidance by backpropagation through time (Zhou et al., 2026): at solver step i, run the remaining flow
+  // steps to a denoised action, score it with the critic, and backpropagate its gradient to the intermediate action
+  function bpttSVG() {
+    const BX0 = 62, BX1 = 306, GX = 410, YS = [96, 206, 316], BH = 54, GW = 130, LX = 26, LY = 404, W = 520, H = 424, cx = (BX0 + BX1) / 2;
+    const st = [["Flow steps 1 … " + it("i"), it("x") + SUB(it("i")), [[1, 0, 0.3]], "var(--grey-line)", "frozen"],
+                ["Flow steps " + it("i") + "+1 … " + it("N"), it("â"), [[0.45, -0.4, 0.13], [1.0, 0.25, 0.15]], "var(--grey-line)", "frozen"],
+                ["Critic " + it("Q"), it("Q") + "(" + it("s") + ", " + it("â") + ")", null, null, null]];
+    let p = G(1, `<text class="d-in" style="--i:0" x="${cx}" y="${YS[0] - BH / 2 - 52}">${it("z")}</text>` + arrowD([[cx, YS[0] - BH / 2 - 36], [cx, YS[0] - BH / 2 - 3]], C.ink, 0), "1.1");
+    st.forEach(([name, out, comps, col, kind], k) => {
+      const y = YS[k], i = 1 + 2 * k, step = k + 1, lit = kind ? `${step} 5` : `${step}`;
+      p += G(lit, box(BX0, BX1, y, BH, name, kind, i));
+      if (k + 1 < st.length) p += G(step + 1, arrowD([[cx, y + BH / 2 + 3], [cx, YS[k + 1] - BH / 2 - 3]], C.ink, i + 1), `${step + 1}.1`);
+      p += G(step, arrowD([[BX1 + 4, y], [GX - GW / 2 - 14, y]], C.ink, i + 1), `${step}.2`);
+      p += G(step, comps ? gaussGlyph(GX, y, comps, col, GW, 44, i + 1) + `<text class="d-in" style="--i:${i + 1};text-anchor:start" x="${GX + GW / 2 + 16}" y="${y}">${out}</text>`
+                         : `<text class="d-in" style="--i:${i + 1};text-anchor:start" x="${GX - GW / 2 + 4}" y="${y}">${out}</text>`);
+    });
+    p += G(4, arrowD([[cx, YS[2] + BH / 2 + 3], [cx, LY], [LX, LY], [LX, YS[0]], [BX0 - 3, YS[0]]], "var(--box-pink-edge)", 7, true) +
+         `<text class="d-in" style="--i:7;font-size:21px;fill:var(--box-pink-edge);paint-order:stroke;stroke:var(--bg)" stroke-width="10" x="${cx + 90}" y="${LY}">backprop ∇` + it("Q") + `</text>`, "4.1");
+    return `<svg class="dg" viewBox="0 0 ${W} ${H}">${p}</svg>`;
+  }
+  const BPTT_STEPS = [
+    "At solver step <i>i</i>, the frozen flow has taken the noise <i>z</i> to <i>x</i><sub><i>i</i></sub>.",
+    "Steps <i>i</i>+1 to <i>N</i> run on to a denoised action <i>â</i>.",
+    "The critic scores it: <i>Q</i>(<i>s</i>, <i>â</i>).",
+    "Its gradient, backpropagated through those steps, nudges <i>x</i><sub><i>i</i></sub>.",
+    "This repeats at every solver step; the flow's weights never change.",
+  ];
   const DSRL_STEPS = [
     "The robot observes its state <i>s</i>.",
     "The trained noise policy picks a noise <i>w</i>.",
@@ -387,7 +414,7 @@ window.SLIDES = {};
         el.style.transition = "stroke-dashoffset .7s cubic-bezier(.16,1,.3,1)"; el.style.strokeDashoffset = 0;
       });
       [...svg.querySelectorAll(`[data-p^="${k}."]`)].sort((a, b) => a.dataset.p.localeCompare(b.dataset.p))
-        .forEach((g, n) => later(0.15 + n * 0.75, () => pulse(g.querySelector("polyline"), k === 5 && g.querySelector("[stroke-dasharray]") ? "var(--box-pink-edge)" : "var(--ink)", 0.75)));
+        .forEach((g, n) => later(0.15 + n * 0.75, () => pulse(g.querySelector("polyline"), g.querySelector("[stroke-dasharray]") ? "var(--box-pink-edge)" : "var(--ink)", 0.75)));
       caption(`<span class="n">${k} / ${steps.length}</span>${steps[k - 1]}`);
     }
     function reset(keepCaption) {
@@ -536,15 +563,17 @@ window.SLIDES = {};
     leave() { cloud?.stop(); clearTimeout(this.t); },
   };
 
-  let wDSRL, wDSBC;
+  let wDSRL, wDSBC, wBPTT;
   SLIDES.setting = {
     init() {
       document.getElementById("dgDSRL").innerHTML = dsrlSVG(); document.getElementById("dgDSBC").innerHTML = dsbcSVG();
       const s = document.getElementById("setting"), fin = () => done(s);
       wDSRL = walkthrough(document.getElementById("dgDSRL").closest(".dcard"), DSRL_STEPS, fin);
       wDSBC = walkthrough(document.getElementById("dgDSBC").closest(".dcard"), DSBC_STEPS, fin);
+      document.getElementById("dgBPTT").innerHTML = bpttSVG();
+      wBPTT = walkthrough(document.getElementById("dgBPTT").closest(".dcard"), BPTT_STEPS, fin);
     },
-    leave() { wDSRL.reset(); wDSBC.reset(); },
+    leave() { wDSRL.reset(); wDSBC.reset(); wBPTT.reset(); },
   };
 
   const fwdReadout = (v, ss) => ss.map((s) => `<span class="mono">${pct(s.below)}</span> of singular values are below <span class="mono">${d3.format(".1~e")(v)}</span><br>(a change in the noise scaled down more than <span class="mono">${fmtX(1 / v)}</span>)`).join("<br>");
