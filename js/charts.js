@@ -450,7 +450,8 @@ window.SLIDES = {};
     [17.2, "Introducing <b>LoLip</b>, a regularizer that creates smoother latent spaces."],
     [21.2, null],
     [27.4, "This noise space is easier to learn."],
-    [30.6, '<a href="#setting" class="narr-go">Scroll right to learn how →</a>'],
+    [30.6, () => document.documentElement.classList.contains("vflow") && innerWidth > 960
+      ? '<a href="#setting" class="narr-go">Scroll down to learn how ↓</a>' : '<a href="#setting" class="narr-go">Scroll right to learn how →</a>'],
   ];
   const DIM = [[2.2, 10.4], [12.9, 21.2], [27.2, 1e9]];   // dimmed while the narration is on screen
   const MORPH = [21.8, 25.0];
@@ -484,7 +485,8 @@ window.SLIDES = {};
       if (k === shown) return;
       shown = k;
       p.classList.remove("on");
-      const html = k >= 0 ? NARRATION[k][1] : null;
+      let html = k >= 0 ? NARRATION[k][1] : null;
+      if (typeof html === "function") html = html();
       setTimeout(() => { if (shown === k && html) { p.innerHTML = html; p.classList.add("on"); } }, window.SHOT ? 0 : 420);
     }
     const paths = Array.from({ length: LEVELS * 2 }, () => null);
