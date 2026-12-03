@@ -3,7 +3,8 @@
 
 /* colour tokens; html[data-theme] is set before first paint (inline script in index.html) */
 :root {
-  --top: clamp(40px, 11vh, 110px);   /* every slide title starts at this height */
+  --content-h: clamp(400px, calc(100vh - 300px), 560px);   /* a typical slide's title-to-caption height */
+  --top: max(24px, calc((100vh - var(--nav-h) - var(--content-h)) / 2));   /* every title starts here, so a typical slide sits on the screen's middle */
   --bg: #ffffff;
   --ink: #0e0e10;
   --ink-2: #3a3a3f;
@@ -191,7 +192,7 @@ b, strong { font-weight: 600; }
 .vs-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: min(100%, calc((100cqh - 26px) * 2 + 24px)); }
 .vs-item { min-width: 0; }
 .rw-label.is-lolip { color: var(--pink); }
-.vs-vid { width: 100%; aspect-ratio: 1; overflow: hidden; background: var(--soft); }
+.vs-vid { width: 100%; aspect-ratio: 1; overflow: hidden; background: var(--soft); border-radius: 10px; }   /* robot videos have rounded corners everywhere */
 .vs-vid video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rw-ph { box-sizing: border-box; border: 1px dashed var(--axis); background: var(--soft); padding: 8px 10px; font-family: "Geist Mono", monospace; font-size: 11px; color: var(--muted); }
 /* real world: laid out like the Setting slide; each card's media block has the height of a Setting diagram */
@@ -364,11 +365,11 @@ button.btn { font: inherit; font-size: 13px; cursor: pointer; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 13px; color: var(--ink-2); margin: 0 0 10px; }
 .legend span { display: inline-flex; align-items: center; gap: 8px; cursor: default; white-space: nowrap; }
 .legend svg { width: 22px !important; height: 8px; display: inline-block !important; }
-.insights { display: grid; gap: 0; max-width: 920px; margin: 0 auto; width: 100%; }
+.insights { display: grid; gap: 0; max-width: 960px; margin: 0 auto; width: 100%; }
 .insights .row { display: grid; grid-template-columns: 40px 1fr; gap: 20px; padding: 20px 0; border-top: 1px solid var(--hair); }
 .insights .row:last-child { border-bottom: 1px solid var(--hair); }
-.insights .k { font-family: "Geist Mono", monospace; font-size: 12.5px; letter-spacing: .1em; color: var(--pink); padding-top: 6px; }
-.insights .v { font-size: clamp(16px, 1.4vw, 20px); line-height: 1.38; letter-spacing: -.02em; color: var(--ink); }
+.insights .k { font-family: "Geist Mono", monospace; font-size: 12.5px; letter-spacing: .1em; color: var(--pink); padding-top: 3px; }
+.insights .v { font-size: clamp(15px, 1.1vw, 17px); line-height: 1.5; color: var(--ink-2); max-width: 50em; }   /* same as the body text on the other slides */
 .insights h2 { margin-bottom: 26px; }
 
 /* ------------------------------------------------------------------ small screens */
@@ -417,7 +418,7 @@ button.btn { font: inherit; font-size: 13px; cursor: pointer; }
 
 /* ------------------------------------------------------------------ line breaks: no single word left on a line */
 h1, h2 { text-wrap: balance; }
-.lede, .points li, .insights .v, .dstep { text-wrap: pretty; }
+.points li, .dstep { text-wrap: pretty; }   /* body text wraps greedily, so every paragraph fills the same width */
 
 /* titles: one line on desktop */
 .tpl-head h2, .insights h2 { white-space: nowrap; font-size: clamp(22px, 2.2vw, 30px); max-width: none; }
