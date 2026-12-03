@@ -249,20 +249,23 @@ loss = cfm_loss + 50 * <span class="f">lolip_penalty</span>(v, x_t, t, obs)  <sp
           <h3>Plate insertion <span>· DSRL</span></h3>
           <p class="ref-note">Bimanual YAM arms · video at 5× speed</p>
           <div class="rw-media"><div class="rw-vid"><video id="vPlate" muted playsinline preload="metadata" poster="media/plate_lolip.jpg" src="media/plate_lolip.mp4"></video></div><div class="rw-mini" id="curveReal"></div></div>
+          <p class="dstep" id="realStep" aria-live="polite"></p>
         </div>
         <div class="dcard" data-a style="--d:3">
           <button class="sbtn dplay off" disabled aria-label="Play">Play <i class="ic play"></i></button>
           <h3>Tape hand-off <span>· DSRL</span></h3>
           <p class="ref-note">Results to be added</p>
           <div class="rw-media"><div class="rw-vid rw-ph"></div><div class="rw-mini rw-ph"></div></div>
+          <p class="dstep" aria-hidden="true"></p>
         </div>
         <div class="dcard" data-a style="--d:4">
           <button class="sbtn dplay off" disabled aria-label="Play">Play <i class="ic play"></i></button>
           <h3>Towel folding <span>· DSBC</span></h3>
           <p class="ref-note">π0.5 base policy · results to be added</p>
           <div class="rw-media"><div class="rw-vid rw-ph"></div><div class="rw-mini rw-ph"></div></div>
+          <p class="dstep" aria-hidden="true"></p>
         </div>
-        <p class="problem" data-a style="--d:5"><b>Result:</b> LoLip finetunes real robots <span class="pk">efficiently</span>.</p>
+        <p class="problem" data-a style="--d:5"><b>Result:</b> LoLip enables <span class="pk">efficient</span> DSRL and DSBC on custom policies and VLAs in the real-world.</p>
       </div>
     </div>
   </section>

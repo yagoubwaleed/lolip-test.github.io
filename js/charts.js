@@ -808,11 +808,13 @@ window.SLIDES = {};
       const btn = document.getElementById("realPlay"), sl = document.getElementById("real");
       btn.addEventListener("click", () => {
         btn.classList.remove("cue"); btn.innerHTML = 'Replay <i class="ic rep"></i>'; uncue();
-        cReal.play(); playVid("vPlate"); setTimeout(() => done(sl), 1900);
+        const st = document.getElementById("realStep");
+        st.innerHTML = ""; cReal.play(); playVid("vPlate");
+        setTimeout(() => { st.innerHTML = "Validation success after 96k steps: LoLip 90%, Vanilla CFM 20%."; done(sl); }, 1900);
       });
     },
     async enter() { await load("real_world"); },
-    leave() { stopVid("vPlate"); cReal.reset(); },
+    leave() { stopVid("vPlate"); cReal.reset(); document.getElementById("realStep").innerHTML = ""; },
   };
 
   let bB;
