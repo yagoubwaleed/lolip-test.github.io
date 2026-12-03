@@ -193,14 +193,15 @@ b, strong { font-weight: 600; }
 .vs-vid { width: 100%; aspect-ratio: 1; overflow: hidden; background: var(--soft); }
 .vs-vid video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rw-ph { box-sizing: border-box; border: 1px dashed var(--axis); background: var(--soft); padding: 8px 10px; font-family: "Geist Mono", monospace; font-size: 11px; color: var(--muted); }
-/* real world: one row per task (name, video, result), all tasks in one view */
-.rw-rows { --rh: calc((100cqh - 20px) / 3); display: grid; grid-template-rows: repeat(3, var(--rh)); row-gap: 10px; width: 100%; }
-.rw-row { display: grid; grid-template-columns: 150px calc(var(--rh) * 4 / 3) minmax(0, 1fr); column-gap: 22px; align-items: stretch; min-height: 0; }
-.rw-name { display: flex; flex-direction: column; justify-content: center; gap: 2px; font-size: 14px; color: var(--ink); }
-.rw-name span { font-size: 12.5px; color: var(--muted); }
-.rw-row .rw-vid { position: relative; min-height: 0; overflow: hidden; background: var(--soft); }
-.rw-row .rw-vid video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-.rw-mini { min-width: 0; min-height: 0; }
+/* real world: one card per task, styled like the Setting cards (video, then result) */
+.rw-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 18px; }
+.rw-cards .dcard { padding: 18px 18px 14px; display: flex; flex-direction: column; gap: 12px; }
+.rw-cards .dcard h3 { margin: 0; }
+.rw-cards .rw-vid { position: relative; width: 100%; aspect-ratio: 4 / 3; max-height: max(90px, calc(100vh - 640px)); overflow: hidden; background: var(--soft); }
+.rw-cards .rw-vid video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.rw-cards .rw-mini { height: 96px; min-width: 0; }
+.rw-cards .rw-ph { border: 0; display: block; padding: 10px 12px; box-sizing: border-box; font-size: 12.5px; font-family: inherit; color: var(--muted); }
+@media (max-width: 960px) { .rw-cards { grid-template-columns: 1fr; } }
 .rw-mini svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .rw-chart svg { display: block; width: 100%; height: 100%; overflow: visible; }
 

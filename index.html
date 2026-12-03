@@ -249,13 +249,13 @@ loss = cfm_loss + 50 * <span class="f">lolip_penalty</span>(v, x_t, t, obs)  <sp
     <div class="tpl-body" data-a style="--d:4">
       <div class="build" data-label="Three real-world tasks">
         <div class="fig-head"><span class="fig-title">Three real-world tasks</span><span class="fig-ctl"><span class="legend static"><span><i class="sw v"></i>Vanilla CFM</span><span><i class="sw l"></i>LoLip (Ours)</span></span></span></div>
-        <div class="fig-main"><div class="rw-rows">
-          <div class="rw-row"><div class="rw-name"><b>Plate insertion</b><span>RL in noise space</span></div><div class="rw-vid" id="rwVid"><video id="vPlate" muted loop playsinline preload="none" poster="media/plate_lolip.jpg" src="media/plate_lolip.mp4"></video></div><div class="rw-mini" id="curveReal"></div></div>
-          <div class="rw-row"><div class="rw-name"><b>Tape hand-off</b><span>RL in noise space</span></div><div class="rw-vid rw-ph"></div><div class="rw-mini rw-ph"><span>Validation success during RL: to be added</span></div></div>
-          <div class="rw-row"><div class="rw-name"><b>Towel folding</b><span>DSBC on π0.5</span></div><div class="rw-vid rw-ph"></div><div class="rw-mini rw-ph"><span>Success rate with DSBC: to be added</span></div></div>
-        </div></div>
+        <div class="rw-cards">
+          <div class="dcard"><h3>Plate insertion <span>· RL in noise space</span></h3><div class="rw-vid"><video id="vPlate" muted loop playsinline preload="none" poster="media/plate_lolip.jpg" src="media/plate_lolip.mp4"></video></div><div class="rw-mini" id="curveReal"></div></div>
+          <div class="dcard"><h3>Tape hand-off <span>· RL in noise space</span></h3><div class="rw-vid rw-ph">Video to be added</div><div class="rw-mini rw-ph">Validation success during RL to be added</div></div>
+          <div class="dcard"><h3>Towel folding <span>· DSBC on π0.5</span></h3><div class="rw-vid rw-ph">Video to be added</div><div class="rw-mini rw-ph">Success rate with DSBC to be added</div></div>
+        </div>
         <p class="scene-status" aria-hidden="true"></p>
-        <div class="cap">Plate insertion: YAM bimanual, validation success rate over RL training, video of the LoLip policy after RL (5× speed) · tape hand-off and towel folding: results to be added</div>
+        <div class="cap">Plate insertion: YAM bimanual · video: the LoLip policy after RL, 5× speed · curve: validation success rate over RL training</div>
       </div>
     </div>
   </section>

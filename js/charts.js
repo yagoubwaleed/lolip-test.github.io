@@ -770,15 +770,15 @@ window.SLIDES = {};
       // plate insertion: compact validation-success curve beside its video
       const d = (await load("real_world")).plate;
       const el = document.getElementById("curveReal");
-      const W = 520, H = 120, m = { l: 40, r: 118, t: 8, b: 22 };
-      const svg = svgEl(el, W, H).attr("preserveAspectRatio", "xMinYMid meet");
+      const W = 320, H = 110, m = { l: 34, r: 104, t: 8, b: 20 };
+      const svg = svgEl(el, W, H);
       const x = d3.scaleLinear().domain([0, d3.max(d.steps)]).range([m.l, W - m.r]);
       const y = d3.scaleLinear().domain([0, 1]).range([H - m.b, m.t]);
       for (const t of [0, .5, 1]) {
         svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(t)).attr("y2", y(t)).style("stroke", t ? "var(--gridline)" : "var(--axis)");
         svg.append("text").attr("x", m.l - 8).attr("y", y(t)).attr("dy", ".32em").attr("text-anchor", "end").attr("class", "mono").attr("font-size", 10.5).style("fill", "var(--tick)").text(t * 100 + "%");
       }
-      for (const t of [0, d3.max(d.steps)]) svg.append("text").attr("x", x(t)).attr("y", H - m.b + 15).attr("text-anchor", t ? "end" : "start").attr("class", "mono").attr("font-size", 10.5).style("fill", "var(--tick)").text(t ? `${t / 1e3}k env steps` : "0");
+      for (const t of [0, d3.max(d.steps)]) svg.append("text").attr("x", x(t)).attr("y", H - m.b + 15).attr("text-anchor", t ? "end" : "start").attr("class", "mono").attr("font-size", 10.5).style("fill", "var(--tick)").text(t ? `${t / 1e3}k steps` : "0");
       const cid = "clipReal";
       const clip = svg.append("defs").append("clipPath").attr("id", cid).append("rect").attr("height", H).attr("width", 0);
       const g = svg.append("g").attr("clip-path", `url(#${cid})`);
