@@ -192,7 +192,16 @@ b, strong { font-weight: 600; }
 .rw-label.is-lolip { color: var(--pink); }
 .vs-vid { width: 100%; aspect-ratio: 1; overflow: hidden; background: var(--soft); }
 .vs-vid video { width: 100%; height: 100%; object-fit: cover; display: block; }
-.rw-ph { width: 100%; height: 100%; box-sizing: border-box; border: 1px dashed var(--axis); background: var(--soft); padding: 10px 12px; font-family: "Geist Mono", monospace; font-size: 11px; color: var(--muted); }
+.rw-ph { box-sizing: border-box; border: 1px dashed var(--axis); background: var(--soft); padding: 8px 10px; font-family: "Geist Mono", monospace; font-size: 11px; color: var(--muted); }
+/* real world: one row per task (name, video, result), all tasks in one view */
+.rw-rows { --rh: calc((100cqh - 20px) / 3); display: grid; grid-template-rows: repeat(3, var(--rh)); row-gap: 10px; width: 100%; }
+.rw-row { display: grid; grid-template-columns: 150px calc(var(--rh) * 4 / 3) minmax(0, 1fr); column-gap: 22px; align-items: stretch; min-height: 0; }
+.rw-name { display: flex; flex-direction: column; justify-content: center; gap: 2px; font-size: 14px; color: var(--ink); }
+.rw-name span { font-size: 12.5px; color: var(--muted); }
+.rw-row .rw-vid { position: relative; min-height: 0; overflow: hidden; background: var(--soft); }
+.rw-row .rw-vid video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.rw-mini { min-width: 0; min-height: 0; }
+.rw-mini svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .rw-chart svg { display: block; width: 100%; height: 100%; overflow: visible; }
 
 /* staggered entrance */

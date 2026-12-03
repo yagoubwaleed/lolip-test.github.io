@@ -767,31 +767,31 @@ window.SLIDES = {};
   let cReal;
   SLIDES.real = {
     async init() {
+      // plate insertion: compact validation-success curve beside its video
       const d = (await load("real_world")).plate;
       const el = document.getElementById("curveReal");
-      const W = 600, H = 330, m = { l: 46, r: 104, t: 14, b: 52 };          // the video beside it spans the y axis (t to H - b)
-      const svg = svgEl(el, W, H);
+      const W = 520, H = 120, m = { l: 40, r: 118, t: 8, b: 22 };
+      const svg = svgEl(el, W, H).attr("preserveAspectRatio", "xMinYMid meet");
       const x = d3.scaleLinear().domain([0, d3.max(d.steps)]).range([m.l, W - m.r]);
       const y = d3.scaleLinear().domain([0, 1]).range([H - m.b, m.t]);
-      for (const t of [0, .25, .5, .75, 1]) {
+      for (const t of [0, .5, 1]) {
         svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(t)).attr("y2", y(t)).style("stroke", t ? "var(--gridline)" : "var(--axis)");
-        svg.append("text").attr("x", m.l - 10).attr("y", y(t)).attr("dy", ".32em").attr("text-anchor", "end").attr("class", "mono").attr("font-size", 12).style("fill", "var(--tick)").text(t * 100 + "%");
+        svg.append("text").attr("x", m.l - 8).attr("y", y(t)).attr("dy", ".32em").attr("text-anchor", "end").attr("class", "mono").attr("font-size", 10.5).style("fill", "var(--tick)").text(t * 100 + "%");
       }
-      for (const t of [0, 20e3, 40e3, 60e3, 80e3]) svg.append("text").attr("x", x(t)).attr("y", H - m.b + 22).attr("text-anchor", "middle").attr("class", "mono").attr("font-size", 12).style("fill", "var(--tick)").text(t ? `${t / 1e3}k` : "0");
-      svg.append("text").attr("x", (m.l + W - m.r) / 2).attr("y", H - 6).attr("text-anchor", "middle").attr("class", "axis-label").attr("font-size", 13.5).text("Environment steps");
+      for (const t of [0, d3.max(d.steps)]) svg.append("text").attr("x", x(t)).attr("y", H - m.b + 15).attr("text-anchor", t ? "end" : "start").attr("class", "mono").attr("font-size", 10.5).style("fill", "var(--tick)").text(t ? `${t / 1e3}k env steps` : "0");
       const cid = "clipReal";
       const clip = svg.append("defs").append("clipPath").attr("id", cid).append("rect").attr("height", H).attr("width", 0);
       const g = svg.append("g").attr("clip-path", `url(#${cid})`);
-      const ser = [["vanilla", C.greyLine, 2, "6 3", "Vanilla CFM"], ["lolip", C.pink, 2.8, null, "LoLip"]];
+      const ser = [["vanilla", C.greyLine, 1.6, "5 3", "Vanilla CFM"], ["lolip", C.pink, 2.4, null, "LoLip"]];
       for (const [k, c, w, dash] of ser) {
         g.append("path").style("fill", "none").style("stroke", c).attr("stroke-width", w).attr("stroke-dasharray", dash).attr("d", d3.line().x((_, i) => x(d.steps[i])).y((v) => y(v))(d[k]));
-        g.selectAll(null).data(d[k]).join("circle").attr("cx", (_, i) => x(d.steps[i])).attr("cy", (v) => y(v)).attr("r", k === "lolip" ? 4 : 3.4).style("fill", k === "lolip" ? c : "var(--bg)").style("stroke", c).attr("stroke-width", 1.6);
+        g.selectAll(null).data(d[k]).join("circle").attr("cx", (_, i) => x(d.steps[i])).attr("cy", (v) => y(v)).attr("r", k === "lolip" ? 3 : 2.6).style("fill", k === "lolip" ? c : "var(--bg)").style("stroke", c).attr("stroke-width", 1.3);
       }
       const ends = svg.append("g").attr("opacity", 0);                        // direct labels at the line ends
       for (const [k, c, , , lab] of ser) {
-        const t = ends.append("text").attr("x", W - m.r + 12).attr("y", y(d[k].at(-1))).attr("dy", ".32em").attr("font-size", 14).style("fill", c);
+        const t = ends.append("text").attr("x", W - m.r + 10).attr("y", y(d[k].at(-1))).attr("dy", ".32em").attr("font-size", 12.5).style("fill", c);
         t.append("tspan").attr("font-weight", 600).text(pct(d[k].at(-1)));
-        t.append("tspan").attr("dx", 6).attr("font-weight", 400).text(lab);
+        t.append("tspan").attr("dx", 5).attr("font-weight", 400).text(lab);
       }
       const hov = svg.append("line").attr("y1", m.t).attr("y2", H - m.b).style("stroke", C.ink).attr("opacity", 0);
       svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", W - m.l - m.r).attr("height", H - m.t - m.b).style("fill", "transparent")
@@ -802,13 +802,10 @@ window.SLIDES = {};
         })
         .on("pointerleave", () => { hov.attr("opacity", 0); hideTip(); });
       let cancel = () => {};
-      // video: same height as the y axis, top aligned with 100%
-      const vid = document.getElementById("rwVid");
-      new ResizeObserver(() => { const w = el.getBoundingClientRect().width; vid.style.marginTop = `${(m.t * w) / W}px`; }).observe(el);
       cReal = { play() { cancel(); ends.attr("opacity", 0); cancel = tween(1900, (k) => { clip.attr("width", W * ease(k)); ends.attr("opacity", clamp(k * 4 - 3)); }); } };
     },
     async enter() { await load("real_world"); },
-    build(k) { if (k === 0) { cReal.play(); playVid("vPlate"); } else stopVid("vPlate"); },
+    build() { cReal.play(); playVid("vPlate"); },
     leave() { stopVid("vPlate"); },
   };
 
