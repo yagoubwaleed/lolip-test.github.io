@@ -676,7 +676,7 @@ window.SLIDES = {};
       katex.render(String.raw`\mathcal{L} \;=\; \mathcal{L}_{\mathrm{CFM}} \;+\; \underbrace{\tfrac{\lambda}{2}\,\mathbb{E}_{x_t,\,u}\!\left[\max\!\big(0,\; s_{\min} - \lVert J_F(x_t)\,u \rVert\big)\right]}_{\color{#d91e5b}\textbf{LoLip}}`, document.getElementById("eqMain"), { displayMode: true });
       const st = document.getElementById("eqStep");
       katex.render(String.raw`J_F(x_t) = \tfrac{\partial}{\partial x_t}\big[x_t + \Delta t\, v_\theta(x_t, t)\big]`, st);
-      st.insertAdjacentHTML("beforeend", `<span style="display:block;margin-top:4px">one Euler denoising step, not the whole flow</span>`);
+      st.insertAdjacentHTML("beforeend", `<span style="display:block;margin-top:4px">The Jacobian is measured for one Euler denoising step, not the whole flow.</span>`);
       const sv = await load("singular_values"), d = sv.forward, q = sv.log_quantiles;
       const le = d.edges.map(Math.log10), n = d.edges.length - 1;
       const share = (t) => {
