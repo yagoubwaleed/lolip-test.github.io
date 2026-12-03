@@ -246,19 +246,19 @@ loss = cfm_loss + 50 * <span class="f">lolip_penalty</span>(v, x_t, t, obs)  <sp
       <div class="diagrams">
         <div class="dcard" data-a style="--d:2">
           <button class="sbtn dplay" id="realReplay" aria-label="Replay">Replay <i class="ic rep"></i></button>
-          <h3>Plate insertion <span>· DSRL</span></h3>
+          <h3>Plate insertion <span>DSRL on custom policy</span></h3>
           <p class="ref-note">Video at 5× speed</p>
           <div class="rw-media"><div class="rw-vid"><video id="vPlate" muted loop playsinline preload="metadata" poster="media/plate_lolip.jpg" src="media/plate_lolip.mp4"></video></div><div class="rw-mini" id="curveReal"></div></div>
           <p class="rw-desc">We pretrain a flow policy for plate insertion on two YAM arms, once with and once without the LoLip regularizer. We then use DSRL to train a noise policy with RL on the real robot. Both policies receive the same human interventions during training. <span id="realStep"></span></p>
         </div>
         <div class="dcard" data-a style="--d:3">
-          <h3>Tape hand-off <span>· DSRL</span></h3>
+          <h3>Tape hand-off <span>DSRL on custom policy</span></h3>
           <p class="ref-note">Results to be added</p>
           <div class="rw-media"><div class="rw-vid rw-ph"></div><div class="rw-mini rw-ph"></div></div>
           <p class="rw-desc">We pretrain a flow policy for tape hand-off, once with and once without the LoLip regularizer. We then use DSRL to train a noise policy with RL on the real robot.</p>
         </div>
         <div class="dcard" data-a style="--d:4">
-          <h3>Towel folding <span>· DSBC</span></h3>
+          <h3>Towel folding <span>DSBC on π0.5</span></h3>
           <p class="ref-note">Results to be added</p>
           <div class="rw-media"><div class="rw-vid rw-ph"></div><div class="rw-mini rw-ph"></div></div>
           <p class="rw-desc">We finetune π0.5 for towel folding with the LoLip regularizer added to its training loss. We then use DSBC to steer the finetuned policy.</p>
