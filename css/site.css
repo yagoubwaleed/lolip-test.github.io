@@ -3,8 +3,6 @@
 
 /* colour tokens; html[data-theme] is set before first paint (inline script in index.html) */
 :root {
-  --content-h: clamp(400px, calc(100vh - 300px), 560px);   /* a typical slide's title-to-caption height */
-  --top: max(24px, calc((100vh - var(--nav-h) - var(--content-h)) / 2));   /* every title starts here, so a typical slide sits on the screen's middle */
   --bg: #ffffff;
   --ink: #0e0e10;
   --ink-2: #3a3a3f;
@@ -140,7 +138,7 @@ b, strong { font-weight: 600; }
   transition: opacity .55s var(--ease), filter .55s var(--ease);
 }
 .slide:not(.active) { opacity: .25; filter: blur(2px); }
-.slide.full { grid-template-columns: minmax(0, 1fr); align-content: start; padding-top: var(--top); }
+.slide.full { grid-template-columns: minmax(0, 1fr); align-content: center; }
 /* wide slides: text on top, a full-width scene below */
 .slide.wide { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 22px; padding-left: clamp(84px, 8vw, 150px); padding-right: clamp(84px, 8vw, 150px); }
 .wide .head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 4vw, 64px); align-items: start; max-width: 1180px; width: 100%; margin: 0 auto; }
@@ -149,7 +147,7 @@ b, strong { font-weight: 600; }
 .wide .fig { max-width: 1180px; }
 
 /* template slides (3-10, 12): title and explanation on top, then one figure at a time; extra figures are builds */
-.slide.tpl { display: flex; flex-direction: column; justify-content: flex-start; gap: 0; padding: var(--top) clamp(96px, 10vw, 200px) clamp(40px, 9vh, 100px); }   /* builds of a slide have one height, so the text never moves */
+.slide.tpl { display: flex; flex-direction: column; justify-content: center; gap: 0; padding: clamp(24px, 4vh, 48px) clamp(96px, 10vw, 200px); }   /* builds of a slide have one height, so the text never moves */
 .tpl-head, .tpl-body { width: 100%; max-width: 960px; margin-left: auto; margin-right: auto; }   /* one centred column: text and figure share its left edge */
 .tpl-head h2 { margin: 0 0 12px; max-width: 28em; }
 .tpl-head .lede { max-width: 50em; margin: 0 0 8px; }
@@ -348,7 +346,7 @@ button.btn { font: inherit; font-size: 13px; cursor: pointer; }
 .slide.active .dg .d-in { opacity: 1; transition-delay: calc(.45s + var(--i) * .16s); }
 .slide.active .dg .d-draw { stroke-dashoffset: 0; transition-delay: calc(.45s + var(--i) * .16s); }
 .full h2 { font-size: clamp(24px, 2.3vw, 36px); }
-.full h2.one-line { white-space: nowrap; font-size: clamp(22px, 2.3vw, 34px); }
+.full h2.one-line { white-space: nowrap; font-size: clamp(22px, 2.2vw, 30px); }   /* same title size as every other slide */
 .dg { height: min(33vh, 340px); width: 100%; }
 .problem { grid-column: 1 / -1; text-align: center; font-size: clamp(19px, 1.8vw, 26px); letter-spacing: -.03em; margin-top: 8px; }
 
@@ -471,3 +469,6 @@ h1, h2 { text-wrap: balance; }
   .vflow .hint .ic.go { rotate: 90deg; }
 }
 @media (max-height: 760px) { .insights .row { padding: 14px 0; } }
+/* exact vertical centring: deck.js measures what is drawn on a slide (text, plots, videos, cards) and shifts the
+   slide's content so the space above the first element equals the space below the last */
+.slide:not(.title-slide) > * { translate: 0 var(--shift, 0px); transition: translate .3s var(--ease-out); }
