@@ -3,6 +3,7 @@
 
 /* colour tokens; html[data-theme] is set before first paint (inline script in index.html) */
 :root {
+  --top: clamp(40px, 11vh, 110px);   /* every slide title starts at this height */
   --bg: #ffffff;
   --ink: #0e0e10;
   --ink-2: #3a3a3f;
@@ -138,7 +139,7 @@ b, strong { font-weight: 600; }
   transition: opacity .55s var(--ease), filter .55s var(--ease);
 }
 .slide:not(.active) { opacity: .25; filter: blur(2px); }
-.slide.full { grid-template-columns: minmax(0, 1fr); align-content: center; }
+.slide.full { grid-template-columns: minmax(0, 1fr); align-content: start; padding-top: var(--top); }
 /* wide slides: text on top, a full-width scene below */
 .slide.wide { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 22px; padding-left: clamp(84px, 8vw, 150px); padding-right: clamp(84px, 8vw, 150px); }
 .wide .head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 4vw, 64px); align-items: start; max-width: 1180px; width: 100%; margin: 0 auto; }
@@ -147,7 +148,7 @@ b, strong { font-weight: 600; }
 .wide .fig { max-width: 1180px; }
 
 /* template slides (3-10, 12): title and explanation on top, then one figure at a time; extra figures are builds */
-.slide.tpl { display: flex; flex-direction: column; justify-content: center; gap: 0; padding: clamp(40px, 9vh, 100px) clamp(96px, 10vw, 200px); }   /* builds of a slide have one height, so the text never moves */
+.slide.tpl { display: flex; flex-direction: column; justify-content: flex-start; gap: 0; padding: var(--top) clamp(96px, 10vw, 200px) clamp(40px, 9vh, 100px); }   /* builds of a slide have one height, so the text never moves */
 .tpl-head, .tpl-body { width: 100%; max-width: 960px; margin-left: auto; margin-right: auto; }   /* one centred column: text and figure share its left edge */
 .tpl-head h2 { margin: 0 0 12px; max-width: 28em; }
 .tpl-head .lede { max-width: 50em; margin: 0 0 8px; }
@@ -163,7 +164,7 @@ b, strong { font-weight: 600; }
 .fig-ctl .seg { margin: 0; }
 /* the frame fits its figure: column width / the slide's figure aspect (--ar, set per slide so both builds share one
    height), capped on short screens */
-.fig-main { flex: 0 1 auto; height: min(calc(100cqw / var(--ar, 1.6)), clamp(150px, calc(100vh - 520px), 360px)); min-height: 140px; display: flex; align-items: center; justify-content: center; container-type: size; }
+.fig-main { flex: 0 1 auto; height: min(calc(100cqw / var(--ar, 1.6)), clamp(150px, calc(100vh - 560px), 250px)); min-height: 140px; display: flex; align-items: center; justify-content: center; container-type: size; }
 .chart-host { width: 100%; height: 100%; }
 .chart-host svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .scene-host { width: min(100%, 100cqh * 4.35); }                 /* the cropped scenes are 4.35 : 1 */                 /* the scenes are about 4.2 : 1 */
@@ -194,6 +195,7 @@ b, strong { font-weight: 600; }
 .vs-vid video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rw-ph { box-sizing: border-box; border: 1px dashed var(--axis); background: var(--soft); padding: 8px 10px; font-family: "Geist Mono", monospace; font-size: 11px; color: var(--muted); }
 /* real world: laid out like the Setting slide; each card's media block has the height of a Setting diagram */
+#real .diagrams { align-items: stretch; }
 #real .ref-note { font-size: 12px; color: var(--muted); margin: 0 0 10px; }
 #real .rw-media { height: min(28vh, 290px); display: grid; grid-template-rows: minmax(0, 64fr) minmax(0, 36fr); row-gap: 10px; }
 #real .rw-vid { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--soft); border-radius: 10px; }
@@ -201,6 +203,7 @@ b, strong { font-weight: 600; }
 #real .rw-mini { min-width: 0; min-height: 0; }
 #real .rw-ph { background: none; border: 1px dashed var(--hair); }
 #real .rw-mini.rw-ph { border-radius: 10px; }
+#real .rw-desc { margin: 10px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
 .sbtn.off { color: var(--faint); pointer-events: none; }
 .rw-mini svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .rw-chart svg { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -466,3 +469,4 @@ h1, h2 { text-wrap: balance; }
   .vflow .arrow.next { margin-top: 6px; }
   .vflow .hint .ic.go { rotate: 90deg; }
 }
+@media (max-height: 760px) { .insights .row { padding: 14px 0; } }

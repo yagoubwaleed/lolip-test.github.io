@@ -439,7 +439,7 @@ window.SLIDES = {};
 
   // ------------------------------------------------------------ intro: rotating 3D noise space, narrated
   // The cloud: for each task and policy, a Gaussian fit (robust covariance) to the 3D PCA of the real inverted noises
-  // (Isaac Lab, seed 0, 299 demonstrations; tools/export_site_data.py). Each dot is one standard-normal draw u, placed
+  // (IsaacLab, seed 0, 299 demonstrations; tools/export_site_data.py). Each dot is one standard-normal draw u, placed
   // at mu + A u in both policies' fits, so it morphs from its Vanilla CFM position to its LoLip one.
   // The narration dims the cloud (CSS opacity / blur on the canvas); it un-dims to show the noise space.
   const NARRATION = [
@@ -810,7 +810,7 @@ window.SLIDES = {};
         btn.classList.remove("cue"); btn.innerHTML = 'Replay <i class="ic rep"></i>'; uncue();
         const st = document.getElementById("realStep");
         st.innerHTML = ""; cReal.play(); playVid("vPlate");
-        setTimeout(() => { st.innerHTML = "Validation success after 96k steps: LoLip 90%, Vanilla CFM 20%."; done(sl); }, 1900);
+        setTimeout(() => { st.innerHTML = "After 96k steps, LoLip reaches 90% validation success and Vanilla CFM 20%."; done(sl); }, 1900);
       });
     },
     async enter() { await load("real_world"); },
