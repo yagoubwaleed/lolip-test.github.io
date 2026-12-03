@@ -53,7 +53,6 @@
     history.replaceState(null, "", "#" + s.id + (k ? ":" + k : ""));
     window.SLIDES?.[s.id]?.build?.(k);
     if (!bs[k].hasAttribute("data-anim")) autoCue(bs[k]);
-    centre(s); setTimeout(() => centre(s), 700);                          // again once the figure has drawn
   }
 
   // ---- next cue
@@ -78,37 +77,6 @@
     if (n > 1 && k + d >= 0 && k + d < n) return showBuild(s, k + d);
     go(cur + d, { fromEnd: d < 0 });
   }
-
-  // ---- exact vertical centring: the drawn extent of a slide (all its builds, so tabs never move the text) is centred
-  function drawnExtent(s, acc) {
-    const add = (r) => { if (r.height > 0 && r.width > 0) { acc.top = Math.min(acc.top, r.top); acc.bot = Math.max(acc.bot, r.bottom); } };
-    const tw = document.createTreeWalker(s, NodeFilter.SHOW_TEXT);
-    for (let n; (n = tw.nextNode());) {
-      if (!n.data.trim() || n.parentElement.closest("[hidden], svg")) continue;
-      const rg = document.createRange(); rg.selectNodeContents(n); [...rg.getClientRects()].forEach(add);
-    }
-    s.querySelectorAll("svg").forEach((v) => {
-      if (v.closest("[hidden]") || v.parentElement.closest("svg") || !v.getClientRects().length) return;
-      try { const bb = v.getBBox(), m = v.getScreenCTM(); if (!bb.height || !m) return;
-        const ys = [bb.y, bb.y + bb.height].map((y) => m.b * bb.x + m.d * y + m.f);
-        add({ top: Math.min(...ys), bottom: Math.max(...ys), width: 1, height: Math.abs(ys[1] - ys[0]) });
-      } catch (e) {}
-    });
-    s.querySelectorAll("canvas, video, img, .dcard, .rw-ph, .vs-vid, .rw-vid, .fig-head, .seg, .sbtn, .insights .row").forEach((e) => {
-      if (!e.closest("[hidden]") && e.getClientRects().length) add(e.getBoundingClientRect());
-    });
-  }
-  function centre(s) {
-    if (!s || s.classList.contains("title-slide")) return;
-    const acc = { top: Infinity, bot: -Infinity };
-    drawnExtent(s, acc);                                                  // the build on screen only, so its gaps are exact
-    if (!isFinite(acc.top)) return;
-    const kid = s.firstElementChild, now = kid ? parseFloat((getComputedStyle(kid).translate || "0 0").split(" ")[1]) || 0 : 0;
-    const r = s.getBoundingClientRect(), top = acc.top - now, bot = acc.bot - now;   // undo the shift that is applied (or animating) now
-    s.style.setProperty("--shift", `${Math.round((r.top + r.bottom) / 2 - (top + bot) / 2)}px`);
-  }
-  const centreAll = () => slides.forEach(centre);
-  window.deckCentre = centreAll; window.deckExtent = (s) => { const a = { top: Infinity, bot: -Infinity }; drawnExtent(s, a); return a; };
 
   function placePill() {
     const b = buttons[cur];
@@ -146,7 +114,7 @@
     if (hooks) {
       if (!inited.has(s.id)) { inited.add(s.id); hooks.init?.(s); }
       // let the track move first, then play the slide's animation
-      setTimeout(async () => { if (slides[cur] !== s) return; await hooks.enter?.(s); if (n && slides[cur] === s) showBuild(s, k); centre(s); setTimeout(() => centre(s), 700); }, opts.silent ? 150 : 330);
+      setTimeout(async () => { if (slides[cur] !== s) return; await hooks.enter?.(s); if (n && slides[cur] === s) showBuild(s, k); }, opts.silent ? 150 : 330);
     }
   }
   window.goSlide = go;
@@ -191,11 +159,10 @@
     setTimeout(() => (lock = false), 750);
   }, { passive: true });
 
-  window.addEventListener("resize", () => { if (cur >= 0) { placePill(); place(); } centreAll(); });
+  window.addEventListener("resize", () => { if (cur >= 0) { placePill(); place(); } });
 
   const [hid, hb] = location.hash.slice(1).split(":");          // #slide or #slide:build
   const start = Math.max(0, slides.findIndex((s) => s.id === hid));
   // fonts first, so the nav pill measures the final widths
-  (document.fonts?.ready ?? Promise.resolve()).then(() => { go(start, { silent: true, build: hb ? +hb : undefined }); centreAll(); });
-  window.addEventListener("load", () => setTimeout(centreAll, 300));
+  (document.fonts?.ready ?? Promise.resolve()).then(() => go(start, { silent: true, build: hb ? +hb : undefined }));
 })();

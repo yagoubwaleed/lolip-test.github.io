@@ -126,13 +126,13 @@ loss = cfm_loss + 50 * <span class="f">lolip_penalty</span>(v, x_t, t, obs)  <sp
         <div class="fig-head"><span class="fig-title">Action spread</span><span class="fig-ctl"><button class="sbtn" data-replay>Replay <i class="ic rep"></i></button></span></div>
         <div class="fig-main"><div id="sceneSpreadV" class="scene-host"></div></div>
         <p class="scene-status" aria-hidden="true"></p>
-        <div class="cap">IsaacLab, Vanilla CFM (training seed 0) · dots: each training demonstration's first action chunk and the noise it maps back to through the flow · the 8 far-apart noises and the drawing scale are chosen for illustration · robot: the 8 rollouts of the base policy, one fixed noise each, overlaid (held-out scene 24)</div>
+        <div class="cap">Isaac Lab, Vanilla CFM (training seed 0) · dots: each training demonstration's first action chunk and the noise it maps back to through the flow · the 8 far-apart noises and the drawing scale are chosen for illustration · robot: the 8 rollouts of the base policy, one fixed noise each, overlaid (held-out scene 24)</div>
       </div>
       <div class="build" data-label="Singular values" hidden>
         <div class="fig-head"><span class="fig-title">Singular values</span><span class="fig-ctl"></span></div>
         <div class="fig-main"><div id="histForward" class="chart-host"></div></div>
         <p class="scene-status" aria-hidden="true"></p>
-        <div class="cap">IsaacLab, Vanilla CFM · all 28 singular values of the Jacobian ∂a/∂z of the 100-step flow · 3 training seeds, 50,232 values · hover to read</div>
+        <div class="cap">Isaac Lab, Vanilla CFM · all 28 singular values of the Jacobian ∂a/∂z of the 100-step flow · 3 training seeds, 50,232 values · hover to read</div>
       </div>
     </div>
   </section>
@@ -149,13 +149,13 @@ loss = cfm_loss + 50 * <span class="f">lolip_penalty</span>(v, x_t, t, obs)  <sp
         <div class="fig-head"><span class="fig-title">Noise policy</span><span class="fig-ctl"><button class="sbtn" data-replay>Replay <i class="ic rep"></i></button></span></div>
         <div class="fig-main"><div id="sceneInfV" class="scene-host"></div></div>
         <p class="scene-status" aria-hidden="true"></p>
-        <div class="cap">IsaacLab, Vanilla CFM (training seed 0) · dots: each training demonstration's first action chunk, and the noise it maps back to through the flow · arrows join the two (curve shape drawn) · circle sizes and zoom are illustration · robot: IsaacLab recording of the base policy with its DSBC noise policy, held-out scene 2</div>
+        <div class="cap">Isaac Lab, Vanilla CFM (training seed 0) · dots: each training demonstration's first action chunk, and the noise it maps back to through the flow · arrows join the two (curve shape drawn) · circle sizes and zoom are illustration · robot: Isaac recording of the base policy with its DSBC noise policy, held-out scene 2</div>
       </div>
       <div class="build" data-label="Singular values" hidden>
         <div class="fig-head"><span class="fig-title">Singular values</span><span class="fig-ctl"></span></div>
         <div class="fig-main"><div id="expHist" class="chart-host"></div></div>
         <p class="scene-status" aria-hidden="true"></p>
-        <div class="cap">IsaacLab, Vanilla CFM · singular values of the inverse map ∂z/∂a (the reciprocals of those of ∂a/∂z) · 3 training seeds, 50,232 values · hover to read</div>
+        <div class="cap">Isaac Lab, Vanilla CFM · singular values of the inverse map ∂z/∂a (the reciprocals of those of ∂a/∂z) · 3 training seeds, 50,232 values · hover to read</div>
       </div>
     </div>
   </section>
@@ -173,7 +173,7 @@ loss = cfm_loss + 50 * <span class="f">lolip_penalty</span>(v, x_t, t, obs)  <sp
         <div class="fig-head"><span class="fig-title">Singular values of ∂a/∂z</span><span class="fig-ctl"><span class="morph"><button class="sbtn" id="morphPlay">Replay <i class="ic rep"></i></button><span class="end">Vanilla CFM</span><input type="range" id="morphRange" min="0" max="1000" value="0" aria-label="Vanilla to LoLip"><span class="end l">LoLip</span></span></span></div>
         <div class="fig-main"><div id="histMorph" class="chart-host"></div></div>
         <p class="scene-status" aria-hidden="true"></p>
-        <div class="cap">Drag to move from Vanilla CFM to LoLip · IsaacLab, 3 training seeds · both end points are measured; the frames in between are interpolated</div>
+        <div class="cap">Drag to move from Vanilla CFM to LoLip · Isaac Lab, 3 training seeds · both end points are measured; the frames in between are interpolated</div>
       </div>
     </div>
   </section>
@@ -182,7 +182,7 @@ loss = cfm_loss + 50 * <span class="f">lolip_penalty</span>(v, x_t, t, obs)  <sp
   <section class="slide tpl" style="--ar:4.35" id="spread" data-title="Spread">
     <header class="tpl-head">
       <h2 data-a style="--d:1">Fix 1: LoLip makes the forward flow <b>less contractive</b>.</h2>
-        <p class="lede" data-a style="--d:2">Now, we can visualize how LoLip pretraining gives us a larger spread of actions, which is better for RL exploration.</p>
+        <p class="lede" data-a style="--d:2">The same 8 noises, run through the LoLip policy, give 8 clearly different actions and robot motions.</p>
         <p class="lede" data-a style="--d:3">On LIBERO-Goal, sampling 256 noises at a fixed robot state, LoLip's action standard deviation is <span id="spreadRange">1.95–2.12</span> times that of Vanilla CFM on each of the 4 tasks.</p>
     </header>
     <div class="tpl-body" data-a style="--d:4">
@@ -190,7 +190,7 @@ loss = cfm_loss + 50 * <span class="f">lolip_penalty</span>(v, x_t, t, obs)  <sp
         <div class="fig-head"><span class="fig-title">Action spread</span><span class="fig-ctl"><button class="sbtn" data-replay>Replay <i class="ic rep"></i></button><div class="seg pink" data-policy><span class="knob"></span><button aria-pressed="false" data-v="vanilla">Vanilla CFM</button><button aria-pressed="true" data-v="lolip" class="is-lolip">LoLip</button></div></span></div>
         <div class="fig-main"><div id="sceneSpreadL" class="scene-host"></div></div>
         <p class="scene-status" aria-hidden="true"></p>
-        <div class="cap">IsaacLab, LoLip and Vanilla CFM (training seed 0) · the same 8 far-apart noises for both policies; the noises and the drawing scale are chosen for illustration · robot: 8 rollouts of the base policy, one fixed noise each, overlaid (held-out scene 24)</div>
+        <div class="cap">Isaac Lab, LoLip and Vanilla CFM (training seed 0) · the same 8 far-apart noises for both policies; the noises and the drawing scale are chosen for illustration · robot: 8 rollouts of the base policy, one fixed noise each, overlaid (held-out scene 24)</div>
       </div>
       <div class="build" data-label="LIBERO-Goal action spread" hidden>
         <div class="fig-head"><span class="fig-title">LIBERO-Goal action spread</span><span class="fig-ctl"></span></div>
@@ -205,13 +205,13 @@ loss = cfm_loss + 50 * <span class="f">lolip_penalty</span>(v, x_t, t, obs)  <sp
   <section class="slide tpl" style="--ar:4.35" id="separation" data-title="Separation">
     <header class="tpl-head">
       <h2 data-a style="--d:1">Fix 2: LoLip <b>separates tasks</b> in noise space.</h2>
-        <p class="lede" data-a style="--d:2">LoLip limits how much the forward flow contracts, so the reverse process no longer expands small differences between actions into large differences between noises. As a result, the noises of different tasks form separate regions of the latent space, which makes learning in the latent space easier.</p>
+        <p class="lede" data-a style="--d:2">With LoLip, the Pick Mug noises form their own region. The noise policy fit to them samples a mug noise, and the robot reaches for the mug.</p>
     </header>
     <div class="tpl-body" data-a style="--d:4">
       <div class="build" data-anim data-label="Noise policy">
         <div class="fig-head"><span class="fig-title">Noise policy</span><span class="fig-ctl"><button class="sbtn" data-replay>Replay <i class="ic rep"></i></button><div class="seg pink" data-policy><span class="knob"></span><button aria-pressed="false" data-v="vanilla">Vanilla CFM</button><button aria-pressed="true" data-v="lolip" class="is-lolip">LoLip</button></div></span></div>
         <div class="fig-main"><div id="sceneInfL" class="scene-host"></div></div>
-        <div class="cap">IsaacLab, LoLip and Vanilla CFM (training seed 0) · dots: each training demonstration's first action chunk, and the noise it maps back to through the flow · arrows join the two (curve shape drawn) · circle sizes and zoom are illustration · robot: IsaacLab recording of the base policy with its DSBC noise policy, held-out scene 2</div>
+        <div class="cap">Isaac Lab, LoLip and Vanilla CFM (training seed 0) · dots: each training demonstration's first action chunk, and the noise it maps back to through the flow · arrows join the two (curve shape drawn) · circle sizes and zoom are illustration · robot: Isaac recording of the base policy with its DSBC noise policy, held-out scene 2</div>
       </div>
     </div>
   </section>
@@ -228,7 +228,7 @@ loss = cfm_loss + 50 * <span class="f">lolip_penalty</span>(v, x_t, t, obs)  <sp
         <div class="fig-head"><span class="fig-title">Random noises</span><span class="fig-ctl"><button class="sbtn" data-replay>Replay <i class="ic rep"></i></button></span></div>
         <div class="fig-main"><div class="vs-pair"><div class="vs-item"><div class="rw-label">Vanilla CFM</div><div class="vs-vid"><video id="vSpreadV" muted playsinline preload="auto" poster="media/spread_random_vanilla.jpg" src="media/spread_random_vanilla.mp4"></video></div></div><div class="vs-item"><div class="rw-label is-lolip">LoLip (Ours)</div><div class="vs-vid"><video id="vSpreadL" muted playsinline preload="auto" poster="media/spread_random_lolip.jpg" src="media/spread_random_lolip.mp4"></video></div></div></div></div>
         <p class="scene-status" aria-hidden="true"></p>
-        <div class="cap">IsaacLab, base policies alone (training seed 0), held-out scene 24 · the same 12 noises for both policies, drawn at random · 12 rollouts, one fixed noise each, overlaid; lines: fingertip paths over 1 s of robot time, shown at 0.2× speed · in this scene, 338 of 384 noises complete the mug task with Vanilla CFM, 8 of 384 with LoLip</div>
+        <div class="cap">Isaac Lab, base policies alone (training seed 0), held-out scene 24 · the same 12 noises for both policies, drawn at random · 12 rollouts, one fixed noise each, overlaid; lines: fingertip paths over 1 s of robot time, shown at 0.2× speed · in this scene, 338 of 384 noises complete the mug task with Vanilla CFM, 8 of 384 with LoLip</div>
       </div>
       <div class="build" data-label="Performance recovery" hidden>
         <div class="fig-head"><span class="fig-title">Performance recovery</span><span class="fig-ctl"><span class="legend static"><span><i class="sw v"></i>Vanilla CFM</span><span><i class="sw l"></i>LoLip (Ours)</span></span></span></div>
@@ -240,29 +240,30 @@ loss = cfm_loss + 50 * <span class="f">lolip_penalty</span>(v, x_t, t, obs)  <sp
   </section>
 
   <!-- 08 -->
-  <section class="slide full" data-anim id="real" data-title="Real World">
-    <div class="setting-wrap">
-      <h2 class="one-line" data-a style="--d:1;text-align:center">Result: LoLip enables <b>efficient DSRL and DSBC</b><br>on custom policies and VLAs in the real-world.</h2>
-      <div class="diagrams">
-        <div class="dcard" data-a style="--d:2">
-          <button class="sbtn dplay" id="realReplay" aria-label="Replay">Replay <i class="ic rep"></i></button>
-          <h3>Plate insertion <span>· DSRL</span></h3>
-          <p class="ref-note">Video at 5× speed</p>
-          <div class="rw-media"><div class="rw-vid"><video id="vPlate" muted loop playsinline preload="metadata" poster="media/plate_lolip.jpg" src="media/plate_lolip.mp4"></video></div><div class="rw-mini" id="curveReal"></div></div>
-          <p class="rw-desc">We pretrain a flow policy for plate insertion on two YAM arms, once with and once without the LoLip regularizer. We then use DSRL to train a noise policy with RL on the real robot. Both policies receive the same human interventions during training. <span id="realStep"></span></p>
-        </div>
-        <div class="dcard" data-a style="--d:3">
-          <h3>Tape hand-off <span>· DSRL</span></h3>
-          <p class="ref-note">Results to be added</p>
-          <div class="rw-media"><div class="rw-vid rw-ph"></div><div class="rw-mini rw-ph"></div></div>
-          <p class="rw-desc">We pretrain a flow policy for tape hand-off, once with and once without the LoLip regularizer. We then use DSRL to train a noise policy with RL on the real robot.</p>
-        </div>
-        <div class="dcard" data-a style="--d:4">
-          <h3>Towel folding <span>· DSBC</span></h3>
-          <p class="ref-note">Results to be added</p>
-          <div class="rw-media"><div class="rw-vid rw-ph"></div><div class="rw-mini rw-ph"></div></div>
-          <p class="rw-desc">We finetune π0.5 for towel folding with the LoLip regularizer added to its training loss. We then use DSBC to steer the finetuned policy.</p>
-        </div>
+  <section class="slide tpl" style="--ar:2.7" id="real" data-title="Real World">
+    <header class="tpl-head">
+      <h2 data-a style="--d:1">Result: LoLip improves <b>real-world finetuning</b>.</h2>
+        <p class="lede" data-a style="--d:2">On plate insertion and tape hand-off, an RL agent learns from the task reward which noise to give the pretrained base policy. On towel folding, a DSBC noise policy is trained from demonstrations to steer a π0.5 base policy.</p>
+        <p class="lede" data-a style="--d:3">On plate insertion, after 96k environment steps, LoLip reaches a validation success rate of 90%, compared with 20% for Vanilla CFM.</p>
+    </header>
+    <div class="tpl-body" data-a style="--d:4">
+      <div class="build" data-label="Plate insertion">
+        <div class="fig-head"><span class="fig-title">Plate insertion</span><span class="fig-ctl"></span></div>
+        <div class="fig-main"><div class="rw-pair"><div class="rw-item"><div class="rw-label">Validation success during RL</div><div id="curveReal" class="rw-chart"></div></div><div class="rw-item"><div class="rw-label">After RL · 5× speed</div><div class="rw-vid" id="rwVid"><video id="vPlate" muted loop playsinline preload="none" poster="media/plate_lolip.jpg" src="media/plate_lolip.mp4"></video></div></div></div></div>
+        <p class="scene-status" aria-hidden="true"></p>
+        <div class="cap">YAM bimanual plate insertion · video: the LoLip policy after RL · curve: validation success rate over RL training, LoLip and Vanilla CFM</div>
+      </div>
+      <div class="build" data-label="Tape hand-off" hidden>
+        <div class="fig-head"><span class="fig-title">Tape hand-off</span><span class="fig-ctl"></span></div>
+        <div class="fig-main"><div class="rw-pair"><div class="rw-item"><div class="rw-label">Validation success during RL</div><div class="rw-chart"><div class="rw-ph"><span>Placeholder · curve</span></div></div></div><div class="rw-item"><div class="rw-label">After RL</div><div class="rw-vid"><div class="rw-ph"><span>Placeholder · video</span></div></div></div></div></div>
+        <p class="scene-status" aria-hidden="true"></p>
+        <div class="cap">Tape hand-off · RL in noise space · results to be added</div>
+      </div>
+      <div class="build" data-label="Towel folding (π0.5)" hidden>
+        <div class="fig-head"><span class="fig-title">Towel folding (π0.5)</span><span class="fig-ctl"></span></div>
+        <div class="fig-main"><div class="rw-pair"><div class="rw-item"><div class="rw-label">Success rate with DSBC</div><div class="rw-chart"><div class="rw-ph"><span>Placeholder · chart</span></div></div></div><div class="rw-item"><div class="rw-label">With DSBC</div><div class="rw-vid"><div class="rw-ph"><span>Placeholder · video</span></div></div></div></div></div>
+        <p class="scene-status" aria-hidden="true"></p>
+        <div class="cap">Towel folding · π0.5 base policy steered with DSBC · results to be added</div>
       </div>
     </div>
   </section>
