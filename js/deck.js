@@ -20,7 +20,7 @@
   let cur = -1, lock = false;
   // <html class="vflow">: slides stack vertically and the deck moves up / down (desktop only)
   const vertical = () => document.documentElement.classList.contains("vflow") && window.innerWidth > 960;
-  const place = () => (track.style.transform = vertical() ? `translateY(calc(${-cur} * (100vh - var(--nav-h))))` : `translateX(${-100 * cur}vw)`);
+  const place = () => (track.style.transform = vertical() ? `translateY(${-100 * cur}vh)` : `translateX(${-100 * cur}vw)`);
   const inited = new Set();
 
   const buttons = slides.map((s, i) => {

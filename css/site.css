@@ -470,3 +470,12 @@ h1, h2 { text-wrap: balance; }
   .vflow .hint .ic.go { rotate: 90deg; }
 }
 @media (max-height: 760px) { .insights .row { padding: 14px 0; } }
+/* desktop: slides fill the whole screen under the fixed nav and are centred between the top and bottom of the
+   screen; the top and bottom padding are equal and never smaller than the nav */
+@media (min-width: 961px) {
+  .deck { inset: 0; }
+  .slide { padding-top: max(calc(var(--nav-h) + 16px), clamp(28px, 4vh, 56px)); padding-bottom: max(calc(var(--nav-h) + 16px), clamp(28px, 4vh, 56px)); }
+  .slide.tpl { padding-top: max(calc(var(--nav-h) + 16px), clamp(40px, 9vh, 100px)); padding-bottom: max(calc(var(--nav-h) + 16px), clamp(40px, 9vh, 100px)); }
+  .arrow { top: 50%; }
+  .vflow .slide { height: 100vh; }
+}
