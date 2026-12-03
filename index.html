@@ -245,21 +245,19 @@ loss = cfm_loss + 50 * <span class="f">lolip_penalty</span>(v, x_t, t, obs)  <sp
       <h2 class="one-line" data-a style="--d:1;text-align:center">Result: LoLip enables <b>efficient DSRL and DSBC</b> on custom policies and VLAs in the real-world.</h2>
       <div class="diagrams">
         <div class="dcard" data-a style="--d:2">
-          <button class="sbtn dplay cue" id="realPlay" aria-label="Play">Play <i class="ic play"></i></button>
+          <button class="sbtn dplay" id="realReplay" aria-label="Replay">Replay <i class="ic rep"></i></button>
           <h3>Plate insertion <span>· DSRL</span></h3>
           <p class="ref-note">Video at 5× speed</p>
-          <div class="rw-media"><div class="rw-vid"><video id="vPlate" muted playsinline preload="metadata" poster="media/plate_lolip.jpg" src="media/plate_lolip.mp4"></video></div><div class="rw-mini" id="curveReal"></div></div>
+          <div class="rw-media"><div class="rw-vid"><video id="vPlate" muted loop playsinline preload="metadata" poster="media/plate_lolip.jpg" src="media/plate_lolip.mp4"></video></div><div class="rw-mini" id="curveReal"></div></div>
           <p class="rw-desc">We pretrain a flow policy for plate insertion on two YAM arms, once with and once without the LoLip regularizer. We then use DSRL to train a noise policy with RL on the real robot. Both policies receive the same human interventions during training. <span id="realStep"></span></p>
         </div>
         <div class="dcard" data-a style="--d:3">
-          <button class="sbtn dplay off" disabled aria-label="Play">Play <i class="ic play"></i></button>
           <h3>Tape hand-off <span>· DSRL</span></h3>
           <p class="ref-note">Results to be added</p>
           <div class="rw-media"><div class="rw-vid rw-ph"></div><div class="rw-mini rw-ph"></div></div>
           <p class="rw-desc">We pretrain a flow policy for tape hand-off, once with and once without the LoLip regularizer. We then use DSRL to train a noise policy with RL on the real robot.</p>
         </div>
         <div class="dcard" data-a style="--d:4">
-          <button class="sbtn dplay off" disabled aria-label="Play">Play <i class="ic play"></i></button>
           <h3>Towel folding <span>· DSBC</span></h3>
           <p class="ref-note">Results to be added</p>
           <div class="rw-media"><div class="rw-vid rw-ph"></div><div class="rw-mini rw-ph"></div></div>

@@ -767,54 +767,54 @@ window.SLIDES = {};
   let cReal;
   SLIDES.real = {
     async init() {
-      // plate insertion: compact validation-success curve beside its video
+      // plate insertion: validation success during RL, drawn like the DSRL curves (same lines, ticks and legend)
       const d = (await load("real_world")).plate;
-      const el = document.getElementById("curveReal");
-      const W = 320, H = 110, m = { l: 34, r: 104, t: 8, b: 20 };
+      const el = document.getElementById("curveReal"), sl = document.getElementById("real");
+      const W = Math.max(240, Math.round(el.clientWidth)), H = Math.max(120, Math.round(el.clientHeight)), m = { l: 34, r: 8, t: 22, b: 24 };
       const svg = svgEl(el, W, H);
       const x = d3.scaleLinear().domain([0, d3.max(d.steps)]).range([m.l, W - m.r]);
       const y = d3.scaleLinear().domain([0, 1]).range([H - m.b, m.t]);
       for (const t of [0, .5, 1]) {
         svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(t)).attr("y2", y(t)).style("stroke", t ? "var(--gridline)" : "var(--axis)");
-        svg.append("text").attr("x", m.l - 8).attr("y", y(t)).attr("dy", ".32em").attr("text-anchor", "end").attr("class", "mono").attr("font-size", 10.5).style("fill", "var(--tick)").text(t * 100 + "%");
+        svg.append("text").attr("x", m.l - 7).attr("y", y(t)).attr("dy", ".32em").attr("text-anchor", "end").attr("class", "mono").attr("font-size", 10.5).style("fill", "var(--tick)").text(t * 100 + "%");
       }
-      for (const t of [0, d3.max(d.steps)]) svg.append("text").attr("x", x(t)).attr("y", H - m.b + 15).attr("text-anchor", t ? "end" : "start").attr("class", "mono").attr("font-size", 10.5).style("fill", "var(--tick)").text(t ? `${t / 1e3}k steps` : "0");
+      for (const t of [0, 40e3, 80e3]) svg.append("text").attr("x", x(t)).attr("y", H - 6).attr("text-anchor", "middle").attr("class", "mono").attr("font-size", 10.5).style("fill", "var(--tick)").text(t ? `${t / 1e3}k` : "0");
+      const ser = RL_METHODS.filter((M) => M.k in d);
+      let lx = W - m.r;                                                     // legend, top right, as in the DSRL figure header
+      for (const M of ser.slice().reverse()) {
+        const t = svg.append("text").attr("y", 9).attr("dy", ".32em").attr("text-anchor", "end").attr("font-size", 11.5).style("fill", "var(--ink-2)").text(M.label);
+        t.attr("x", lx); const tw = t.node().getComputedTextLength();
+        svg.append("line").attr("x1", lx - tw - 28).attr("x2", lx - tw - 6).attr("y1", 9).attr("y2", 9).style("stroke", M.color).attr("stroke-width", M.w + .4).attr("stroke-dasharray", M.dash ?? null);
+        lx -= tw + 44;
+      }
       const cid = "clipReal";
       const clip = svg.append("defs").append("clipPath").attr("id", cid).append("rect").attr("height", H).attr("width", 0);
       const g = svg.append("g").attr("clip-path", `url(#${cid})`);
-      const ser = [["vanilla", C.greyLine, 1.6, "5 3", "Vanilla CFM"], ["lolip", C.pink, 2.4, null, "LoLip"]];
-      for (const [k, c, w, dash] of ser) {
-        g.append("path").style("fill", "none").style("stroke", c).attr("stroke-width", w).attr("stroke-dasharray", dash).attr("d", d3.line().x((_, i) => x(d.steps[i])).y((v) => y(v))(d[k]));
-        g.selectAll(null).data(d[k]).join("circle").attr("cx", (_, i) => x(d.steps[i])).attr("cy", (v) => y(v)).attr("r", k === "lolip" ? 3 : 2.6).style("fill", k === "lolip" ? c : "var(--bg)").style("stroke", c).attr("stroke-width", 1.3);
-      }
-      const ends = svg.append("g").attr("opacity", 0);                        // direct labels at the line ends
-      for (const [k, c, , , lab] of ser) {
-        const t = ends.append("text").attr("x", W - m.r + 10).attr("y", y(d[k].at(-1))).attr("dy", ".32em").attr("font-size", 12.5).style("fill", c);
-        t.append("tspan").attr("font-weight", 600).text(pct(d[k].at(-1)));
-        t.append("tspan").attr("dx", 5).attr("font-weight", 400).text(lab);
-      }
-      const hov = svg.append("line").attr("y1", m.t).attr("y2", H - m.b).style("stroke", C.ink).attr("opacity", 0);
+      for (const M of ser) g.append("path").style("fill", "none").style("stroke", M.color).attr("stroke-width", M.w).attr("stroke-dasharray", M.dash ?? null).attr("stroke-linejoin", "round")
+        .attr("d", d3.line().x((_, i) => x(d.steps[i])).y((v) => y(v)).curve(d3.curveMonotoneX)(d[M.k]));
+      const hov = svg.append("line").attr("y1", m.t).attr("y2", H - m.b).style("stroke", C.ink).attr("opacity", 0).attr("pointer-events", "none");
       svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", W - m.l - m.r).attr("height", H - m.t - m.b).style("fill", "transparent")
         .on("pointermove", (e) => {
           const i = d3.minIndex(d.steps, (s) => Math.abs(s - x.invert(d3.pointer(e)[0])));
-          hov.attr("x1", x(d.steps[i])).attr("x2", x(d.steps[i])).attr("opacity", .3);
-          showTip(e, `<span class="mono">${d.steps[i] / 1e3}k steps</span><br><i style="background:${C.pink}"></i>LoLip <span class="mono">${pct(d.lolip[i])}</span><br><i style="background:${C.greyLine}"></i>Vanilla CFM <span class="mono">${pct(d.vanilla[i])}</span>`);
+          hov.attr("x1", x(d.steps[i])).attr("x2", x(d.steps[i])).attr("opacity", .35);
+          showTip(e, `<b>Plate insertion</b> <span class="mono">· ${d.steps[i] / 1e3}k steps</span><br>` + ser.slice().reverse().map((M) => `<i style="background:${M.color}"></i>${M.label} <span class="mono">${pct(d[M.k][i])}</span>`).join("<br>"));
         })
         .on("pointerleave", () => { hov.attr("opacity", 0); hideTip(); });
       let cancel = () => {};
-      cReal = { play() { cancel(); ends.attr("opacity", 0); cancel = tween(1900, (k) => { clip.attr("width", W * ease(k)); ends.attr("opacity", clamp(k * 4 - 3)); }); },
-                reset() { cancel(); clip.attr("width", 0); ends.attr("opacity", 0); } };
-      // like the Setting cards: nothing plays until Play is clicked; the button pulses until then, then becomes Replay
-      const btn = document.getElementById("realPlay"), sl = document.getElementById("real");
-      btn.addEventListener("click", () => {
-        btn.classList.remove("cue"); btn.innerHTML = 'Replay <i class="ic rep"></i>'; uncue();
-        const st = document.getElementById("realStep");
-        st.innerHTML = ""; cReal.play(); playVid("vPlate");
-        setTimeout(() => { st.innerHTML = "After 96k steps, LoLip reaches 90% validation success and Vanilla CFM 20%."; done(sl); }, 1900);
-      });
+      const st = document.getElementById("realStep");
+      cReal = {
+        play() {                                                            // plays on its own when the slide opens; Replay restarts it
+          cancel(); uncue(); st.innerHTML = ""; playVid("vPlate");
+          const stop = tween(3000, (k) => clip.attr("width", W * ease(k)));
+          const end = setTimeout(() => done(sl), window.SHOT ? 0 : 3000);
+          cancel = () => { stop(); clearTimeout(end); };
+        },
+        reset() { cancel(); clip.attr("width", 0); st.innerHTML = ""; },
+      };
+      document.getElementById("realReplay").addEventListener("click", () => cReal.play());
     },
-    async enter() { await load("real_world"); },
-    leave() { stopVid("vPlate"); cReal.reset(); document.getElementById("realStep").innerHTML = ""; },
+    async enter() { await load("real_world"); cReal.play(); },
+    leave() { stopVid("vPlate"); cReal.reset(); },
   };
 
   let bB;
