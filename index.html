@@ -240,28 +240,29 @@ loss = cfm_loss + 50 * <span class="f">lolip_penalty</span>(v, x_t, t, obs)  <sp
   </section>
 
   <!-- 08 -->
-  <section class="slide full" id="real" data-title="Real World">
+  <section class="slide full" data-anim id="real" data-title="Real World">
     <div class="setting-wrap">
-      <h2 class="one-line" data-a style="--d:1;text-align:center">LoLip improves <b>real-world finetuning</b>.</h2>
+      <h2 class="one-line" data-a style="--d:1;text-align:center">We test LoLip on <b>three real-world tasks</b>.</h2>
       <div class="diagrams">
         <div class="dcard" data-a style="--d:2">
-          <h3>Plate insertion <span>· RL in noise space</span></h3>
+          <button class="sbtn dplay cue" id="realPlay" aria-label="Play">Play <i class="ic play"></i></button>
+          <h3>Plate insertion <span>· DSRL</span></h3>
           <p class="ref-note">Bimanual YAM arms · video at 5× speed</p>
-          <div class="rw-vid"><video id="vPlate" muted loop playsinline preload="none" poster="media/plate_lolip.jpg" src="media/plate_lolip.mp4"></video></div>
-          <div class="rw-mini" id="curveReal"></div>
+          <div class="rw-media"><div class="rw-vid"><video id="vPlate" muted playsinline preload="metadata" poster="media/plate_lolip.jpg" src="media/plate_lolip.mp4"></video></div><div class="rw-mini" id="curveReal"></div></div>
         </div>
         <div class="dcard" data-a style="--d:3">
-          <h3>Tape hand-off <span>· RL in noise space</span></h3>
+          <button class="sbtn dplay off" disabled aria-label="Play">Play <i class="ic play"></i></button>
+          <h3>Tape hand-off <span>· DSRL</span></h3>
           <p class="ref-note">Results to be added</p>
-          <div class="rw-vid rw-ph"></div>
-          <div class="rw-mini rw-ph"></div>
+          <div class="rw-media"><div class="rw-vid rw-ph"></div><div class="rw-mini rw-ph"></div></div>
         </div>
         <div class="dcard" data-a style="--d:4">
-          <h3>Towel folding <span>· DSBC on π0.5</span></h3>
-          <p class="ref-note">Results to be added</p>
-          <div class="rw-vid rw-ph"></div>
-          <div class="rw-mini rw-ph"></div>
+          <button class="sbtn dplay off" disabled aria-label="Play">Play <i class="ic play"></i></button>
+          <h3>Towel folding <span>· DSBC</span></h3>
+          <p class="ref-note">π0.5 base policy · results to be added</p>
+          <div class="rw-media"><div class="rw-vid rw-ph"></div><div class="rw-mini rw-ph"></div></div>
         </div>
+        <p class="problem" data-a style="--d:5"><b>Result:</b> LoLip finetunes real robots <span class="pk">efficiently</span>.</p>
       </div>
     </div>
   </section>

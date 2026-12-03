@@ -802,10 +802,17 @@ window.SLIDES = {};
         })
         .on("pointerleave", () => { hov.attr("opacity", 0); hideTip(); });
       let cancel = () => {};
-      cReal = { play() { cancel(); ends.attr("opacity", 0); cancel = tween(1900, (k) => { clip.attr("width", W * ease(k)); ends.attr("opacity", clamp(k * 4 - 3)); }); } };
+      cReal = { play() { cancel(); ends.attr("opacity", 0); cancel = tween(1900, (k) => { clip.attr("width", W * ease(k)); ends.attr("opacity", clamp(k * 4 - 3)); }); },
+                reset() { cancel(); clip.attr("width", 0); ends.attr("opacity", 0); } };
+      // like the Setting cards: nothing plays until Play is clicked; the button pulses until then, then becomes Replay
+      const btn = document.getElementById("realPlay"), sl = document.getElementById("real");
+      btn.addEventListener("click", () => {
+        btn.classList.remove("cue"); btn.innerHTML = 'Replay <i class="ic rep"></i>'; uncue();
+        cReal.play(); playVid("vPlate"); setTimeout(() => done(sl), 1900);
+      });
     },
-    async enter() { await load("real_world"); cReal.play(); playVid("vPlate"); },
-    leave() { stopVid("vPlate"); },
+    async enter() { await load("real_world"); },
+    leave() { stopVid("vPlate"); cReal.reset(); },
   };
 
   let bB;

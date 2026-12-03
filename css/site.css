@@ -193,14 +193,15 @@ b, strong { font-weight: 600; }
 .vs-vid { width: 100%; aspect-ratio: 1; overflow: hidden; background: var(--soft); }
 .vs-vid video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rw-ph { box-sizing: border-box; border: 1px dashed var(--axis); background: var(--soft); padding: 8px 10px; font-family: "Geist Mono", monospace; font-size: 11px; color: var(--muted); }
-/* real world: one card per task, laid out like the Setting slide (video, then result) */
-#real .dcard { display: flex; flex-direction: column; }
-#real .dcard h3 { padding-right: 0; }
+/* real world: laid out like the Setting slide; each card's media block has the height of a Setting diagram */
 #real .ref-note { font-size: 12px; color: var(--muted); margin: 0 0 10px; }
-#real .rw-vid { position: relative; width: 100%; aspect-ratio: 4 / 3; max-height: min(28vh, 290px); overflow: hidden; background: var(--soft); }
+#real .rw-media { height: min(28vh, 290px); display: grid; grid-template-rows: 62fr 38fr; row-gap: 8px; }
+#real .rw-vid { position: relative; height: 100%; aspect-ratio: 4 / 3; margin: 0 auto; overflow: hidden; background: var(--soft); }
 #real .rw-vid video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-#real .rw-mini { height: 100px; min-width: 0; margin-top: 12px; }
-#real .rw-ph { border: 0; padding: 0; }
+#real .rw-mini { min-width: 0; min-height: 0; }
+#real .rw-ph { background: none; border: 1px dashed var(--hair); border-radius: 10px; }
+#real .rw-mini.rw-ph { width: 100%; }
+.sbtn.off { color: var(--faint); pointer-events: none; }
 .rw-mini svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .rw-chart svg { display: block; width: 100%; height: 100%; overflow: visible; }
 
