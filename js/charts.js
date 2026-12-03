@@ -744,7 +744,7 @@ window.SLIDES = {};
   SLIDES.dsbc = {
     async init() {
       const d = await load("goal_dsbc");
-      bD = barChart(document.getElementById("barsDSBC"), { groups: d.bars, yMax: 1.06, yTicks: [0, .25, .5, .75, 1], rotate: true, sepBeforeLast: true, H: 420 });
+      bD = barChart(document.getElementById("barsDSBC"), { groups: d.bars, W: 1460, yMax: 1.06, yTicks: [0, .25, .5, .75, 1], rotate: true, sepBeforeLast: true });   // same height and scale as the BPTT bars, so bars render at the same width
     },
     async enter() { await load("goal_dsbc"); },
     build() { bD.play(); },
