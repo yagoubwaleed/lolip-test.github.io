@@ -804,8 +804,7 @@ window.SLIDES = {};
       let cancel = () => {};
       cReal = { play() { cancel(); ends.attr("opacity", 0); cancel = tween(1900, (k) => { clip.attr("width", W * ease(k)); ends.attr("opacity", clamp(k * 4 - 3)); }); } };
     },
-    async enter() { await load("real_world"); },
-    build() { cReal.play(); playVid("vPlate"); },
+    async enter() { await load("real_world"); cReal.play(); playVid("vPlate"); },
     leave() { stopVid("vPlate"); },
   };
 

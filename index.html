@@ -240,22 +240,28 @@ loss = cfm_loss + 50 * <span class="f">lolip_penalty</span>(v, x_t, t, obs)  <sp
   </section>
 
   <!-- 08 -->
-  <section class="slide tpl" style="--ar:2.2" id="real" data-title="Real World">
-    <header class="tpl-head">
-      <h2 data-a style="--d:1">Result: LoLip improves <b>real-world finetuning</b>.</h2>
-        <p class="lede" data-a style="--d:2">On plate insertion and tape hand-off, an RL agent learns from the task reward which noise to give the pretrained base policy. On towel folding, a DSBC noise policy is trained from demonstrations to steer a π0.5 base policy.</p>
-        <p class="lede" data-a style="--d:3">On plate insertion, after 96k environment steps, LoLip reaches a validation success rate of 90%, compared with 20% for Vanilla CFM.</p>
-    </header>
-    <div class="tpl-body" data-a style="--d:4">
-      <div class="build" data-label="Three real-world tasks">
-        <div class="fig-head"><span class="fig-title">Three real-world tasks</span><span class="fig-ctl"><span class="legend static"><span><i class="sw v"></i>Vanilla CFM</span><span><i class="sw l"></i>LoLip (Ours)</span></span></span></div>
-        <div class="rw-cards">
-          <div class="dcard"><h3>Plate insertion <span>· RL in noise space</span></h3><div class="rw-vid"><video id="vPlate" muted loop playsinline preload="none" poster="media/plate_lolip.jpg" src="media/plate_lolip.mp4"></video></div><div class="rw-mini" id="curveReal"></div></div>
-          <div class="dcard"><h3>Tape hand-off <span>· RL in noise space</span></h3><div class="rw-vid rw-ph">Video to be added</div><div class="rw-mini rw-ph">Validation success during RL to be added</div></div>
-          <div class="dcard"><h3>Towel folding <span>· DSBC on π0.5</span></h3><div class="rw-vid rw-ph">Video to be added</div><div class="rw-mini rw-ph">Success rate with DSBC to be added</div></div>
+  <section class="slide full" id="real" data-title="Real World">
+    <div class="setting-wrap">
+      <h2 class="one-line" data-a style="--d:1;text-align:center">LoLip improves <b>real-world finetuning</b>.</h2>
+      <div class="diagrams">
+        <div class="dcard" data-a style="--d:2">
+          <h3>Plate insertion <span>· RL in noise space</span></h3>
+          <p class="ref-note">Bimanual YAM arms · video at 5× speed</p>
+          <div class="rw-vid"><video id="vPlate" muted loop playsinline preload="none" poster="media/plate_lolip.jpg" src="media/plate_lolip.mp4"></video></div>
+          <div class="rw-mini" id="curveReal"></div>
         </div>
-        <p class="scene-status" aria-hidden="true"></p>
-        <div class="cap">Plate insertion: YAM bimanual · video: the LoLip policy after RL, 5× speed · curve: validation success rate over RL training</div>
+        <div class="dcard" data-a style="--d:3">
+          <h3>Tape hand-off <span>· RL in noise space</span></h3>
+          <p class="ref-note">Results to be added</p>
+          <div class="rw-vid rw-ph"></div>
+          <div class="rw-mini rw-ph"></div>
+        </div>
+        <div class="dcard" data-a style="--d:4">
+          <h3>Towel folding <span>· DSBC on π0.5</span></h3>
+          <p class="ref-note">Results to be added</p>
+          <div class="rw-vid rw-ph"></div>
+          <div class="rw-mini rw-ph"></div>
+        </div>
       </div>
     </div>
   </section>
