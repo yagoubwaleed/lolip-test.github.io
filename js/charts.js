@@ -791,7 +791,7 @@ window.SLIDES = {};
       const clip = svg.append("defs").append("clipPath").attr("id", cid).append("rect").attr("height", H).attr("width", 0);
       const g = svg.append("g").attr("clip-path", `url(#${cid})`);
       for (const M of ser) g.append("path").style("fill", "none").style("stroke", M.color).attr("stroke-width", M.w).attr("stroke-dasharray", M.dash ?? null).attr("stroke-linejoin", "round")
-        .attr("d", d3.line().x((_, i) => x(d.steps[i])).y((v) => y(v))(d[M.k]));   // straight segments: 13 evaluations, no smoothing
+        .attr("d", d3.line().x((_, i) => x(d.steps[i])).y((v) => y(v)).curve(d3.curveCardinal.tension(0.85))(d[M.k]));   // near-straight, corners slightly rounded
       const hov = svg.append("line").attr("y1", m.t).attr("y2", H - m.b).style("stroke", C.ink).attr("opacity", 0).attr("pointer-events", "none");
       svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", W - m.l - m.r).attr("height", H - m.t - m.b).style("fill", "transparent")
         .on("pointermove", (e) => {
