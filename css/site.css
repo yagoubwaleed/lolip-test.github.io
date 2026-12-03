@@ -295,7 +295,7 @@ button.btn { font: inherit; font-size: 13px; cursor: pointer; }
 .title-slide .code pre { margin: 0; padding: 12px 16px; overflow-x: auto; font-family: "Geist Mono", monospace; font-size: 11px; line-height: 1.55; color: var(--ink-2); }
 .title-slide .code .copy { position: absolute; right: 10px; top: 8px; display: grid; place-items: center; width: 31px; height: 31px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; }
 .title-slide .code .copy:hover, .title-slide .code .copy.done { color: var(--ink); background: var(--hair); }
-.code .k { color: var(--box-blue-edge); font-weight: 600; }
+.code .k { color: var(--ink); font-weight: 600; }
 .code .b { color: var(--ink); }
 .code .n { color: var(--orange); }
 .code .f { color: var(--pink); font-weight: 600; }
