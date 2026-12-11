@@ -443,18 +443,23 @@ window.SLIDES = {};
   // at mu + A u in both policies' fits, so it morphs from its Vanilla CFM position to its LoLip one.
   // The narration dims the cloud (CSS opacity / blur on the canvas); it un-dims to show the noise space.
   const NARRATION = [
-    [2.4, "We want to finetune this flow policy <b>without touching its weights</b>, by learning in its noise space."],
-    [7.0, "But this noise space is difficult to learn: the noises of different tasks are intermixed."],
-    [10.4, null],
-    [13.2, "What if there was a way to make this noise space easier to learn?"],
-    [17.2, "Introducing <b>LoLip</b>, a regularizer that creates smoother latent spaces."],
-    [21.2, null],
-    [27.4, "This noise space is easier to learn."],
-    [30.6, () => document.documentElement.classList.contains("vflow") && innerWidth > 960
+    [1.6, "We want to finetune this flow policy <b>without touching its weights</b>, by learning in its noise space."],
+    [5.8, "But this noise space is difficult to learn: the noises of different tasks are intermixed."],
+    [9.0, null],
+    [10.4, "What if there was a way to make this noise space easier to learn?"],
+    [13.8, "Introducing <b>LoLip</b>, a regularizer that creates smoother latent spaces."],
+    [17.4, null],
+    [21.0, "This noise space is easier to learn."],
+    [23.4, "This lets us learn difficult real-world tasks."],
+    [26.0, null],
+    [38.4, () => document.documentElement.classList.contains("cflow") || document.documentElement.classList.contains("vflow") && innerWidth > 960
       ? '<a href="#setting" class="narr-go">Scroll down to learn how ↓</a>' : '<a href="#setting" class="narr-go">Scroll right to learn how →</a>'],
   ];
-  const DIM = [[2.2, 10.4], [12.9, 21.2], [27.2, 1e9]];   // dimmed while the narration is on screen
-  const MORPH = [21.8, 25.0];
+  const DIM = [[1.4, 9.0], [10.1, 17.4], [20.8, 26.0], [38.2, 1e9]];   // dimmed while the narration is on screen
+  const MORPH = [17.6, 20.2];
+  // one dot per cluster grows into a round robot video, plays it to the end, and shrinks back; then the next one.
+  // [grow, shrink] start times: the video starts as the dot grows and runs (length / playback rate) seconds
+  const BUB = [[26.2, 30.7], [31.5, 37.4]], GROW = 0.7, SHRINK = 0.6;
   const PER_TASK = 650, LEVELS = 7;
   function cloud3D(cv, data, narr) {
     const ctx = cv.getContext("2d"), p = narr.querySelector("p");
@@ -468,6 +473,13 @@ window.SLIDES = {};
       V.push(place(data.cloud[t].vanilla, u)); L.push(place(data.cloud[t].lolip, u)); task.push(t); order.push(rnd());
     }
     const N = task.length;
+    const PX = new Float32Array(N), PY = new Float32Array(N), PR = new Float32Array(N);   // last projection
+    const pick = (t) => {                                     // the dot at its cluster's LoLip centre, so it stays inside the cluster as it turns
+      const ids = task.map((x, i) => i).filter((i) => task[i] === t), c = [0, 1, 2].map((d) => ids.reduce((a, i) => a + L[i][d], 0) / ids.length);
+      const d = (i) => Math.hypot(...L[i].map((v, k) => v - c[k]));
+      return ids.reduce((b, i) => (d(i) < d(b) ? i : b));
+    };
+    const bubs = [...cv.parentNode.querySelectorAll(".bub")].map((el, j) => ({ el, v: el.querySelector("video"), t: el.dataset.task, i: -1, on: false, w: BUB[j], rate: +el.dataset.rate || 1 }));
     const r97 = (Q) => Q.map((v) => Math.hypot(...v)).sort((a, b) => a - b)[Math.floor(0.97 * N)];
     const scale = 1 / Math.max(r97(V), r97(L));               // both states fit the canvas
     for (const P of [V, L]) for (const v of P) for (let d = 0; d < 3; d++) v[d] *= scale;
@@ -510,6 +522,24 @@ window.SLIDES = {};
         const lvl = Math.min(LEVELS - 1, Math.max(0, Math.floor(((1.3 - z2) / 2.6) * LEVELS)));   // 0 = far
         const path = paths[lvl * 2 + (task[i] === "mug" ? 0 : 1)];
         path.moveTo(X + r, Y); path.arc(X, Y, r, 0, 2 * Math.PI);
+        PX[i] = X; PY[i] = Y; PR[i] = r;
+      }
+      const Rb = Math.min(W, H) * 0.22, lit = [];
+      for (const b of bubs) {
+        // the chosen dot first swells in place, then grows into the video; afterwards the video shrinks back into it
+        const h = sstep(e, b.w[0] - 0.7, b.w[0] - 0.1) * (1 - sstep(e, b.w[1] + SHRINK, b.w[1] + SHRINK + 0.6));
+        if (h <= 0) { b.i = -1; b.el.style.opacity = 0; continue; }
+        if (b.i < 0) b.i = pick(b.t);
+        const i = b.i, rH = PR[i] * (1 + 1.6 * h); lit.push([i, rH, b.t]);
+        const g = sstep(e, b.w[0], b.w[0] + GROW) * (1 - sstep(e, b.w[1], b.w[1] + SHRINK));
+        const x = clamp(PX[i], Rb + 4, W - Rb - 4), y = clamp(PY[i], Rb + 4, H - Rb - 4);   // keep the grown video inside the canvas
+        const X = PX[i] + (x - PX[i]) * g, Y = PY[i] + (y - PY[i]) * g, k = Math.max(g, rH / Rb);
+        b.el.style.setProperty("--f", (1 - sstep(g, 0.1, 0.55)).toFixed(3));   // solid dot colour until the video shows
+        b.el.style.width = b.el.style.height = 2 * Rb + "px";
+        b.el.style.transform = `translate(${X - Rb}px, ${Y - Rb}px) scale(${k.toFixed(4)})`;
+        b.el.style.opacity = g > 0.001 ? 1 : 0;
+        if (g > 0.001 && !b.on) { b.on = true; b.v.currentTime = 0; b.v.playbackRate = b.rate; b.v.play().catch(() => {}); }
+        if (g <= 0.001 && b.on) { b.on = false; b.v.pause(); }
       }
       ctx.clearRect(0, 0, W, H);
       for (let l = 0; l < LEVELS; l++) {                       // far to near
@@ -517,13 +547,15 @@ window.SLIDES = {};
         ctx.fillStyle = C.bowl; ctx.fill(paths[l * 2 + 1]);
         ctx.fillStyle = C.mug; ctx.fill(paths[l * 2]);
       }
+      ctx.globalAlpha = 1;
+      for (const [i, rH, t] of lit) { ctx.fillStyle = C[t]; ctx.beginPath(); ctx.arc(PX[i], PY[i], rH, 0, 2 * Math.PI); ctx.fill(); }
       if (!window.SHOT) raf = requestAnimationFrame(frame);
     }
     size();
     new ResizeObserver(size).observe(cv);
     return {
-      start() { cancelAnimationFrame(raf); t0 = null; shown = -1; p.classList.remove("on"); raf = requestAnimationFrame(frame); if (window.SHOT) frame(performance.now()); },
-      stop() { cancelAnimationFrame(raf); raf = null; },
+      start() { cancelAnimationFrame(raf); for (const b of bubs) { b.on = false; b.i = -1; b.v.pause(); b.el.style.opacity = 0; } t0 = null; shown = -1; p.classList.remove("on"); raf = requestAnimationFrame(frame); if (window.SHOT) frame(performance.now()); },
+      stop() { cancelAnimationFrame(raf); raf = null; for (const b of bubs) { b.on = false; b.v.pause(); b.el.style.opacity = 0; } },
     };
   }
 
@@ -765,56 +797,65 @@ window.SLIDES = {};
   };
 
   let cReal;
+  let bT;
+  // real world: validation success during RL, drawn like the DSRL curves (same lines, ticks and legend)
+  function rlCurve(el, d, name) {
+    const W = Math.max(240, Math.round(el.clientWidth)), H = Math.max(120, Math.round(el.clientHeight)), m = { l: 34, r: 8, t: 22, b: 24 };
+    const svg = svgEl(el, W, H), xmax = d3.max(d.steps);
+    const x = d3.scaleLinear().domain([0, xmax]).range([m.l, W - m.r]);
+    const y = d3.scaleLinear().domain([0, 1]).range([H - m.b, m.t]);
+    for (const t of [0, .5, 1]) {
+      svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(t)).attr("y2", y(t)).style("stroke", t ? "var(--gridline)" : "var(--axis)");
+      svg.append("text").attr("x", m.l - 7).attr("y", y(t)).attr("dy", ".32em").attr("text-anchor", "end").attr("class", "mono").attr("font-size", 10.5).style("fill", "var(--tick)").text(t * 100 + "%");
+    }
+    for (const t of [0, xmax / 2, xmax]) svg.append("text").attr("x", x(t)).attr("y", H - 6).attr("text-anchor", t === xmax ? "end" : "middle").attr("class", "mono").attr("font-size", 10.5).style("fill", "var(--tick)").text(t ? `${t / 1e3}k` : "0");
+    const ser = RL_METHODS.filter((M) => M.k in d);
+    let lx = W - m.r;                                                     // legend, top right, as in the DSRL figure header
+    for (const M of ser.slice().reverse()) {
+      const t = svg.append("text").attr("y", 9).attr("dy", ".32em").attr("text-anchor", "end").attr("font-size", 11.5).style("fill", "var(--ink-2)").text(M.label);
+      t.attr("x", lx); const tw = t.node().getComputedTextLength();
+      svg.append("line").attr("x1", lx - tw - 28).attr("x2", lx - tw - 6).attr("y1", 9).attr("y2", 9).style("stroke", M.color).attr("stroke-width", M.w + .4).attr("stroke-dasharray", M.dash ?? null);
+      lx -= tw + 44;
+    }
+    const cid = `clip${el.id}`;
+    const clip = svg.append("defs").append("clipPath").attr("id", cid).append("rect").attr("height", H).attr("width", 0);
+    const g = svg.append("g").attr("clip-path", `url(#${cid})`);
+    for (const M of ser) g.append("path").style("fill", "none").style("stroke", M.color).attr("stroke-width", M.w).attr("stroke-dasharray", M.dash ?? null).attr("stroke-linejoin", "round")
+      .attr("d", d3.line().x((_, i) => x(d.steps[i])).y((v) => y(v)).curve(d3.curveCardinal.tension(0.85))(d[M.k]));   // near-straight, corners slightly rounded
+    const hov = svg.append("line").attr("y1", m.t).attr("y2", H - m.b).style("stroke", C.ink).attr("opacity", 0).attr("pointer-events", "none");
+    svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", W - m.l - m.r).attr("height", H - m.t - m.b).style("fill", "transparent")
+      .on("pointermove", (e) => {
+        const i = d3.minIndex(d.steps, (s) => Math.abs(s - x.invert(d3.pointer(e)[0])));
+        hov.attr("x1", x(d.steps[i])).attr("x2", x(d.steps[i])).attr("opacity", .35);
+        showTip(e, `<b>${name}</b> <span class="mono">· ${d.steps[i] / 1e3}k steps</span><br>` + ser.slice().reverse().map((M) => `<i style="background:${M.color}"></i>${M.label} <span class="mono">${pct(d[M.k][i])}</span>`).join("<br>"));
+      })
+      .on("pointerleave", () => { hov.attr("opacity", 0); hideTip(); });
+    let cancel = () => {};
+    return {
+      play() { cancel(); cancel = tween(3000, (k) => clip.attr("width", W * ease(k))); },
+      reset() { cancel(); clip.attr("width", 0); },
+    };
+  }
+  let cTape;
   SLIDES.real = {
     async init() {
-      // plate insertion: validation success during RL, drawn like the DSRL curves (same lines, ticks and legend)
-      const d = (await load("real_world")).plate;
-      const el = document.getElementById("curveReal"), sl = document.getElementById("real");
-      const W = Math.max(240, Math.round(el.clientWidth)), H = Math.max(120, Math.round(el.clientHeight)), m = { l: 34, r: 8, t: 22, b: 24 };
-      const svg = svgEl(el, W, H);
-      const x = d3.scaleLinear().domain([0, d3.max(d.steps)]).range([m.l, W - m.r]);
-      const y = d3.scaleLinear().domain([0, 1]).range([H - m.b, m.t]);
-      for (const t of [0, .5, 1]) {
-        svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(t)).attr("y2", y(t)).style("stroke", t ? "var(--gridline)" : "var(--axis)");
-        svg.append("text").attr("x", m.l - 7).attr("y", y(t)).attr("dy", ".32em").attr("text-anchor", "end").attr("class", "mono").attr("font-size", 10.5).style("fill", "var(--tick)").text(t * 100 + "%");
-      }
-      for (const t of [0, 40e3, 80e3]) svg.append("text").attr("x", x(t)).attr("y", H - 6).attr("text-anchor", "middle").attr("class", "mono").attr("font-size", 10.5).style("fill", "var(--tick)").text(t ? `${t / 1e3}k` : "0");
-      const ser = RL_METHODS.filter((M) => M.k in d);
-      let lx = W - m.r;                                                     // legend, top right, as in the DSRL figure header
-      for (const M of ser.slice().reverse()) {
-        const t = svg.append("text").attr("y", 9).attr("dy", ".32em").attr("text-anchor", "end").attr("font-size", 11.5).style("fill", "var(--ink-2)").text(M.label);
-        t.attr("x", lx); const tw = t.node().getComputedTextLength();
-        svg.append("line").attr("x1", lx - tw - 28).attr("x2", lx - tw - 6).attr("y1", 9).attr("y2", 9).style("stroke", M.color).attr("stroke-width", M.w + .4).attr("stroke-dasharray", M.dash ?? null);
-        lx -= tw + 44;
-      }
-      const cid = "clipReal";
-      const clip = svg.append("defs").append("clipPath").attr("id", cid).append("rect").attr("height", H).attr("width", 0);
-      const g = svg.append("g").attr("clip-path", `url(#${cid})`);
-      for (const M of ser) g.append("path").style("fill", "none").style("stroke", M.color).attr("stroke-width", M.w).attr("stroke-dasharray", M.dash ?? null).attr("stroke-linejoin", "round")
-        .attr("d", d3.line().x((_, i) => x(d.steps[i])).y((v) => y(v)).curve(d3.curveCardinal.tension(0.85))(d[M.k]));   // near-straight, corners slightly rounded
-      const hov = svg.append("line").attr("y1", m.t).attr("y2", H - m.b).style("stroke", C.ink).attr("opacity", 0).attr("pointer-events", "none");
-      svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", W - m.l - m.r).attr("height", H - m.t - m.b).style("fill", "transparent")
-        .on("pointermove", (e) => {
-          const i = d3.minIndex(d.steps, (s) => Math.abs(s - x.invert(d3.pointer(e)[0])));
-          hov.attr("x1", x(d.steps[i])).attr("x2", x(d.steps[i])).attr("opacity", .35);
-          showTip(e, `<b>Plate insertion</b> <span class="mono">· ${d.steps[i] / 1e3}k steps</span><br>` + ser.slice().reverse().map((M) => `<i style="background:${M.color}"></i>${M.label} <span class="mono">${pct(d[M.k][i])}</span>`).join("<br>"));
-        })
-        .on("pointerleave", () => { hov.attr("opacity", 0); hideTip(); });
-      let cancel = () => {};
-      const st = document.getElementById("realStep");
+      const d = await load("real_world"), sl = document.getElementById("real");
+      const plate = rlCurve(document.getElementById("curveReal"), d.plate, "Plate insertion");
+      cTape = rlCurve(document.getElementById("curveTape"), d.tape, "Tape hand-off");
+      let end = null;
       cReal = {
-        play() {                                                            // plays on its own when the slide opens; Replay restarts it
-          cancel(); uncue(); st.innerHTML = ""; playVid("vPlate");
-          const stop = tween(3000, (k) => clip.attr("width", W * ease(k)));
-          const end = setTimeout(() => done(sl), window.SHOT ? 0 : 3000);
-          cancel = () => { stop(); clearTimeout(end); };
+        play() {                                                            // plays on its own when the slide opens
+          uncue(); playVid("vPlate"); plate.play();
+          clearTimeout(end); end = setTimeout(() => done(sl), window.SHOT ? 0 : 3000);
         },
-        reset() { cancel(); clip.attr("width", 0); st.innerHTML = ""; },
+        reset() { clearTimeout(end); plate.reset(); },
       };
-      document.getElementById("realReplay").addEventListener("click", () => cReal.play());
+      // towel folding: success rate of the base policy alone and with DSBC, same bars as the other bar figures
+      const tw = document.getElementById("barsTowel"), tg = (await load("towel")).groups;
+      bT = barChart(tw, { groups: tg, W: 330, H: Math.max(150, Math.round(330 * tw.clientHeight / Math.max(1, tw.clientWidth))), maxBar: 30, yMax: 1.06, yTicks: [0, .5, 1], labels: true });
     },
-    async enter() { await load("real_world"); cReal.play(); },
-    leave() { stopVid("vPlate"); cReal.reset(); },
+    async enter() { await load("real_world"); cReal.play(); cTape.play(); bT.play(); playVid("vTowel", "vTape"); },   // videos loop; charts draw once
+    leave() { stopVid("vPlate", "vTowel", "vTape"); cReal.reset(); cTape.reset(); },
   };
 
   let bB;

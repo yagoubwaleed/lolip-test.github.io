@@ -318,6 +318,9 @@ button.btn { font: inherit; font-size: 13px; cursor: pointer; }
 @media (max-height: 760px) { .hint { display: none; } }
 .cloud { position: relative; }
 #cloudCanvas { width: 100%; aspect-ratio: 1.15; display: block; }
+.bub { position: absolute; left: 0; top: 0; opacity: 0; transform-origin: 50% 50%; pointer-events: none; will-change: transform; }
+.bub::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--c); opacity: var(--f, 1); }
+.bub video { width: 100%; height: 100%; display: block; object-fit: cover; border-radius: 50%; box-shadow: 0 0 0 3px var(--c), 0 14px 40px -16px rgba(0,0,0,.35); background: var(--c); }
 .narr { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 11%; pointer-events: none; }
 .narr p { margin: 0; text-align: center; font-size: clamp(17px, 1.55vw, 24px); line-height: 1.4; letter-spacing: -.02em; color: var(--ink); opacity: 0; transition: opacity .5s var(--ease-out); }
 .narr p.on { opacity: 1; pointer-events: auto; }
@@ -470,6 +473,7 @@ h1, h2 { text-wrap: balance; }
   .vflow .arrow.next { margin-top: 6px; }
   .vflow .hint .ic.go { rotate: 90deg; }
 }
+.vflow .btn .ic.go { rotate: 90deg; }   /* "Start the story" points down: the next slide is below */
 @media (max-height: 760px) { .insights .row { padding: 14px 0; } }
 /* desktop: slides fill the whole screen under the fixed nav and are centred between the top and bottom of the
    screen; the top and bottom padding are equal and never smaller than the nav */
@@ -480,3 +484,15 @@ h1, h2 { text-wrap: balance; }
   .arrow { top: 50%; }
   .vflow .slide { height: 100vh; }
 }
+
+/* continuous page (<html class="cflow">): the slides are sections of one scrolling page, each at least one screen tall */
+.cflow, .cflow body { height: auto; }
+.cflow body { overflow-x: hidden; overflow-y: auto; }
+.cflow .deck { position: static; overflow: visible; }
+.cflow .track { display: block; height: auto; transform: none !important; transition: none; }
+.cflow .slide, .cflow .slide.wide { width: 100%; max-width: none; height: auto; overflow: visible; }
+.cflow .slide:not(.active) { opacity: 1; filter: none; }
+.cflow .slide.seen [data-a] { opacity: 1; transition-delay: calc(.2s + var(--d, 0) * .08s); }
+.cflow .arrow, .cflow .hint { display: none; }
+.cflow .btn .ic.go { rotate: 90deg; }
+@media (min-width: 961px) { .cflow .slide { min-height: 100vh; } }

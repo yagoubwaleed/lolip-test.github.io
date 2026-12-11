@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="vflow">
+<html lang="en" class="cflow">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -80,7 +80,7 @@
 loss = cfm_loss + 50 * <span class="f">lolip_penalty</span>(v, x_t, t, obs)  <span class="c"># add to CFM loss</span></code></pre>
       </figure>
     </div>
-    <div class="fig" data-a style="--d:2"><div class="cloud"><canvas id="cloudCanvas" data-r="0.47"></canvas><div class="narr" id="narr"><p></p></div></div></div>
+    <div class="fig" data-a style="--d:2"><div class="cloud"><canvas id="cloudCanvas" data-r="0.47"></canvas><div class="bub" data-task="mug" style="--c:#d91e5b"><video muted playsinline preload="auto" src="media/plate_lolip.mp4"></video></div><div class="bub" data-task="bowl" data-rate="1.6" style="--c:#e48a56"><video muted playsinline preload="auto" src="media/towel.mp4"></video></div><div class="narr" id="narr"><p></p></div></div></div>
   </section>
 
   <!-- 02 -->
@@ -245,7 +245,6 @@ loss = cfm_loss + 50 * <span class="f">lolip_penalty</span>(v, x_t, t, obs)  <sp
       <h2 class="one-line" data-a style="--d:1;text-align:center">Result: LoLip enables <b>efficient DSBC and DSRL</b> in the real-world.</h2>
       <div class="diagrams">
         <div class="dcard" data-a style="--d:2">
-          <button class="sbtn dplay" id="realReplay" aria-label="Replay">Replay <i class="ic rep"></i></button>
           <h3>Plate insertion <span>DSRL on custom policy</span></h3>
           <p class="ref-note">Video at 5× speed</p>
           <div class="rw-media"><div class="rw-vid"><video id="vPlate" muted loop playsinline preload="metadata" poster="media/plate_lolip.jpg" src="media/plate_lolip.mp4"></video></div><div class="rw-mini" id="curveReal"></div></div>
@@ -253,14 +252,14 @@ loss = cfm_loss + 50 * <span class="f">lolip_penalty</span>(v, x_t, t, obs)  <sp
         </div>
         <div class="dcard" data-a style="--d:3">
           <h3>Tape hand-off <span>DSRL on custom policy</span></h3>
-          <p class="ref-note">Results to be added</p>
-          <div class="rw-media"><div class="rw-vid rw-ph"></div><div class="rw-mini rw-ph"></div></div>
+          <p class="ref-note">One successful rollout</p>
+          <div class="rw-media"><div class="rw-vid"><video id="vTape" muted loop playsinline preload="metadata" poster="media/tape.jpg" src="media/tape.mp4"></video></div><div class="rw-mini" id="curveTape"></div></div>
           <p class="rw-desc">We pretrain a flow policy for tape hand-off, once with and once without the LoLip regularizer. We then use DSRL to train a noise policy with RL on the real robot.</p>
         </div>
         <div class="dcard" data-a style="--d:4">
           <h3>Towel folding <span>DSBC on π0.5</span></h3>
-          <p class="ref-note">Results to be added</p>
-          <div class="rw-media"><div class="rw-vid rw-ph"></div><div class="rw-mini rw-ph"></div></div>
+          <p class="ref-note">Video at 5× speed</p>
+          <div class="rw-media"><div class="rw-vid"><video id="vTowel" muted loop playsinline preload="metadata" poster="media/towel.jpg" src="media/towel.mp4"></video></div><div class="rw-mini" id="barsTowel"></div></div>
           <p class="rw-desc">We finetune π0.5 for towel folding with the LoLip regularizer added to its training loss. We then use DSBC to steer the finetuned policy.</p>
         </div>
       </div>

@@ -20,6 +20,8 @@
   let cur = -1, lock = false;
   // <html class="vflow">: slides stack vertically and the deck moves up / down (desktop only)
   const vertical = () => document.documentElement.classList.contains("vflow") && window.innerWidth > 960;
+  // <html class="cflow">: one continuously scrolling page; the slide across the middle of the screen is the active one
+  const cont = () => document.documentElement.classList.contains("cflow");
   const place = () => (track.style.transform = vertical() ? `translateY(${-100 * cur}vh)` : `translateX(${-100 * cur}vw)`);
   const inited = new Set();
 
@@ -88,6 +90,7 @@
 
   function go(i, opts = {}) {
     i = Math.max(0, Math.min(slides.length - 1, i));
+    if (cont() && !opts.fromScroll) return slides[i].scrollIntoView({ behavior: opts.silent ? "instant" : "smooth" });
     if (i === cur) return;
     const dir = i > cur ? "next" : "prev";
     const old = slides[cur];
@@ -96,9 +99,8 @@
     cur = i;
     const s = slides[i];
     deck.scrollLeft = 0;
-    place();
+    if (!cont()) { place(); s.scrollTop = 0; }
     s.classList.add("active");
-    s.scrollTop = 0;
     buttons.forEach((b, k) => b.setAttribute("aria-current", k === i));
     placePill();
     prev.disabled = i === 0;
@@ -131,7 +133,7 @@
   document.querySelectorAll("[data-go]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); go(+a.dataset.go); }));
   document.addEventListener("click", (e) => { const a = e.target.closest(".narr-go"); if (a) { e.preventDefault(); go(cur + 1); } });
   document.addEventListener("keydown", (e) => {
-    if (e.target.closest("input, textarea")) return;
+    if (cont() || e.target.closest("input, textarea")) return;      // the continuous page scrolls natively
     const [fwd, back] = vertical() ? ["ArrowDown", "ArrowUp"] : ["ArrowRight", "ArrowLeft"];
     if ([fwd, "PageDown", " "].includes(e.key)) { e.preventDefault(); step(1); }
     if ([back, "PageUp"].includes(e.key)) { e.preventDefault(); step(-1); }
@@ -143,7 +145,7 @@
   let x0 = null, y0 = null;
   track.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
   track.addEventListener("touchend", (e) => {
-    if (x0 === null) return;
+    if (x0 === null || cont()) return;
     const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
     if (Math.abs(dx) > 60 && Math.abs(dx) > 1.5 * Math.abs(dy)) step(dx < 0 ? 1 : -1);
     x0 = null;
@@ -151,7 +153,7 @@
 
   // trackpad / wheel: one slide per gesture (desktop only; on phones a slide scrolls vertically)
   window.addEventListener("wheel", (e) => {
-    if (window.innerWidth <= 960 || e.target.closest("input")) return;
+    if (window.innerWidth <= 960 || cont() || e.target.closest("input")) return;
     const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
     if (Math.abs(d) < 18 || lock) return;
     lock = true;
@@ -161,8 +163,23 @@
 
   window.addEventListener("resize", () => { if (cur >= 0) { placePill(); place(); } });
 
+  // continuous page: activate the slide across the middle of the screen; show a slide's content once it scrolls into view
+  function onScroll() {
+    if (!cont()) return;
+    const mid = innerHeight / 2;
+    slides.forEach((s, i) => {
+      const r = s.getBoundingClientRect();
+      if (r.top < innerHeight * 0.8 && r.bottom > innerHeight * 0.2) s.classList.add("seen");
+      if (r.top <= mid && r.bottom > mid && i !== cur) go(i, { fromScroll: true, silent: true });
+    });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+
   const [hid, hb] = location.hash.slice(1).split(":");          // #slide or #slide:build
   const start = Math.max(0, slides.findIndex((s) => s.id === hid));
   // fonts first, so the nav pill measures the final widths
-  (document.fonts?.ready ?? Promise.resolve()).then(() => go(start, { silent: true, build: hb ? +hb : undefined }));
+  (document.fonts?.ready ?? Promise.resolve()).then(() => {
+    if (cont()) { if (start) slides[start].scrollIntoView({ behavior: "instant" }); go(start, { fromScroll: true, silent: true, build: hb ? +hb : undefined }); onScroll(); }
+    else go(start, { silent: true, build: hb ? +hb : undefined });
+  });
 })();
