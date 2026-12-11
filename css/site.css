@@ -532,3 +532,14 @@ h1, h2 { text-wrap: balance; }
    drawn at the same scale and its text at the same size; notes take only the lines they need */
 .cflow .fig-main { height: min(calc(100cqw / var(--ar, 1.6)), 250px); }
 .cflow .build .cap { min-height: 0; }
+
+/* continuous page: the intro keeps its layout, scaled down to the same 800px column as every other section
+   (text column 460px, 36px gap, animation 304px; everything except the title at 12px, code at 9.5px) */
+@media (min-width: 961px) {
+  .cflow .slide.title-slide { --w: 460px; --gap: 20px; grid-template-columns: 460px 304px; column-gap: 36px; padding-left: var(--edge); padding-right: var(--edge); }
+  .cflow .title-slide .people, .cflow .title-slide .tldr { font-size: 12px; line-height: 19px; }
+  .cflow .title-slide .links .btn { font-size: 12px; height: 28px; }
+  .cflow .title-slide .code pre { font-size: 9.5px; padding: 10px 12px; }
+  .cflow .title-slide .code .copy { width: 26px; height: 26px; top: 6px; right: 8px; }
+  .cflow .title-slide .narr p { font-size: 15px; }
+}
