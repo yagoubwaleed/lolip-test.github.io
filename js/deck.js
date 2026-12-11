@@ -163,15 +163,19 @@
 
   window.addEventListener("resize", () => { if (cur >= 0) { placePill(); place(); } });
 
-  // continuous page: activate the slide across the middle of the screen; show a slide's content once it scrolls into view
+  // continuous page: the active slide is the last one whose top has passed a reading line 40% down the screen (the last
+  // slide once the page is scrolled to the bottom); a slide's content shows once it scrolls into view
   function onScroll() {
     if (!cont()) return;
-    const mid = innerHeight / 2;
+    const line = innerHeight * 0.4, bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    let a = 0;
     slides.forEach((s, i) => {
       const r = s.getBoundingClientRect();
-      if (r.top < innerHeight * 0.8 && r.bottom > innerHeight * 0.2) s.classList.add("seen");
-      if (r.top <= mid && r.bottom > mid && i !== cur) go(i, { fromScroll: true, silent: true });
+      if (r.top < innerHeight * 0.85 && r.bottom > 0) s.classList.add("seen");
+      if (r.top <= line) a = i;
     });
+    if (bottom) a = slides.length - 1;
+    if (a !== cur) go(a, { fromScroll: true, silent: true });
   }
   window.addEventListener("scroll", onScroll, { passive: true });
 
@@ -179,7 +183,10 @@
   const start = Math.max(0, slides.findIndex((s) => s.id === hid));
   // fonts first, so the nav pill measures the final widths
   (document.fonts?.ready ?? Promise.resolve()).then(() => {
-    if (cont()) { if (start) slides[start].scrollIntoView({ behavior: "instant" }); go(start, { fromScroll: true, silent: true, build: hb ? +hb : undefined }); onScroll(); }
+    if (cont()) {
+      // every section is on the page at once, so build all figures up front and keep the page height fixed
+      slides.forEach((s) => { const h = window.SLIDES?.[s.id]; if (h && !inited.has(s.id)) { inited.add(s.id); h.init?.(s); } });
+      if (start) slides[start].scrollIntoView({ behavior: "instant" }); go(start, { fromScroll: true, silent: true, build: hb ? +hb : undefined }); onScroll(); }
     else go(start, { silent: true, build: hb ? +hb : undefined });
   });
 })();

@@ -499,7 +499,7 @@ h1, h2 { text-wrap: balance; }
 /* sections are as tall as their content; only the intro fills the screen. Each section after the intro opens with a thin
    divider that carries its number and name, as in the nav */
 .cflow .track { counter-reset: sec; }
-.cflow .slide { counter-increment: sec; --line-l: max(16px, calc(50% - 480px)); }
+.cflow .slide { counter-increment: sec; --line-l: var(--edge); }
 .cflow .slide:not(.title-slide)::before, .cflow .slide:not(.title-slide)::after { position: absolute; top: 14px; z-index: 1; }
 .cflow .slide:not(.title-slide)::before {
   content: counter(sec, decimal-leading-zero) "\2002" attr(data-title); left: var(--line-l); padding-right: 12px; background: var(--bg);
@@ -509,4 +509,15 @@ h1, h2 { text-wrap: balance; }
 .cflow .slide, .cflow .slide.tpl, .cflow .slide.wide { padding-top: 52px; padding-bottom: 16px; }
 @media (min-width: 961px) {
   .cflow .slide.title-slide { min-height: 100vh; padding-top: max(calc(var(--nav-h) + 16px), clamp(28px, 4vh, 56px)); padding-bottom: 32px; }
+}
+
+/* continuous page: one column for every section, as wide as the intro (two 540px columns and a 72px gap), so every
+   title, paragraph and figure starts at the same left edge */
+.cflow { --col: 1152px; --edge: max(16px, calc((100% - var(--col)) / 2)); }
+@media (min-width: 961px) {
+  .cflow .slide, .cflow .slide.tpl, .cflow .slide.wide, .cflow .slide.title-slide { padding-left: var(--edge); padding-right: var(--edge); }
+  .cflow .slide.title-slide { column-gap: 72px; }
+  .cflow .tpl-head, .cflow .tpl-body, .cflow .setting-wrap, .cflow .insights { max-width: none; }
+  .cflow .setting-wrap h2 { width: auto; left: 0; transform: none; text-align: left !important; }   /* the slide version centres it inline */
+  .cflow .problem { text-align: left; }
 }
