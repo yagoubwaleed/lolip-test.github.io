@@ -495,4 +495,9 @@ h1, h2 { text-wrap: balance; }
 .cflow .slide.seen [data-a] { opacity: 1; transition-delay: calc(.2s + var(--d, 0) * .08s); }
 .cflow .arrow, .cflow .hint { display: none; }
 .cflow .btn .ic.go { rotate: 90deg; }
-@media (min-width: 961px) { .cflow .slide { min-height: 100vh; } }
+.cflow { scroll-padding-top: var(--nav-h); }   /* jumps to a section stop below the nav */
+/* sections are as tall as their content, with a modest gap between them; only the intro fills the screen */
+@media (min-width: 961px) {
+  .cflow .slide, .cflow .slide.tpl { padding-top: 56px; padding-bottom: 56px; }
+  .cflow .slide.title-slide { min-height: 100vh; padding-top: max(calc(var(--nav-h) + 16px), clamp(28px, 4vh, 56px)); }
+}
