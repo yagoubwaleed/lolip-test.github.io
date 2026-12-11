@@ -486,32 +486,49 @@ h1, h2 { text-wrap: balance; }
 }
 
 /* continuous page (<html class="cflow">): the slides become sections of one scrolling page. The intro keeps its full
-   screen; every section after it sits in one centred column, so titles, text and figures share both edges */
+   screen; every section after it sits in one centred 800px column, so titles, text, figures and cards share both edges.
+   Nothing fades in: a section is fully drawn when it scrolls into view. */
 .cflow, .cflow body { height: auto; }
 .cflow body { overflow-x: hidden; overflow-y: auto; }
 .cflow { scroll-padding-top: var(--nav-h); --col: 800px; --edge: max(16px, calc((100% - var(--col)) / 2)); }
 .cflow .deck { position: static; overflow: visible; }
 .cflow .track { display: block; height: auto; transform: none !important; transition: none; }
-.cflow .slide, .cflow .slide.wide { width: 100%; max-width: none; height: auto; overflow: visible; }
+.cflow .slide, .cflow .slide.wide { width: 100%; max-width: none; height: auto; overflow: visible; transition: none; }
 .cflow .slide:not(.active) { opacity: 1; filter: none; }
-.cflow .slide.seen [data-a] { opacity: 1; transition-delay: calc(.2s + var(--d, 0) * .08s); }
 .cflow .arrow, .cflow .hint { display: none; }
 .cflow .btn .ic.go { rotate: 90deg; }
-.cflow .slide, .cflow .slide.tpl, .cflow .slide.wide { padding-top: 32px; padding-bottom: 32px; }
+.cflow [data-a] { opacity: 1; transition: none; }
+.cflow .dg .d-in { opacity: 1; transition: none; }
+.cflow .dg .d-draw { stroke-dashoffset: 0; transition: none; }
+
+/* rhythm: 28px above and below each section; inside a section, title 12px, text 20px, figure */
+.cflow .slide, .cflow .slide.tpl, .cflow .slide.wide { padding-top: 28px; padding-bottom: 28px; }
 @media (min-width: 961px) {
   .cflow .slide.title-slide { min-height: 100vh; padding-top: max(calc(var(--nav-h) + 16px), clamp(28px, 4vh, 56px)); padding-bottom: 32px; }
   .cflow .slide:not(.title-slide), .cflow .slide.tpl:not(.title-slide), .cflow .slide.wide { padding-left: var(--edge); padding-right: var(--edge); }
   .cflow .tpl-head, .cflow .tpl-body, .cflow .setting-wrap, .cflow .insights { max-width: none; }
-  .cflow .setting-wrap h2 { width: auto; left: 0; transform: none; text-align: left !important; white-space: normal; }   /* the slide version centres it inline */
-  .cflow .problem { text-align: left; }
-  .cflow .lede, .cflow .tpl-head .lede, .cflow .tpl-head h2, .cflow .insights .v { max-width: none; }   /* text runs the full column, like the figures */
 }
-/* continuous page: smaller type than the slides, sized for reading down a page */
-.cflow .slide:not(.title-slide) h2, .cflow .slide:not(.title-slide) h2.one-line { font-size: 24px; line-height: 1.15; }
-.cflow .slide:not(.title-slide) .lede, .cflow .insights .v { font-size: 15px; }
-.cflow .setting-wrap .dg { height: auto; }   /* the diagram's own aspect ratio, so no empty band above the caption */
-.cflow .setting-wrap .diagrams { column-gap: 16px; }
-.cflow .setting-wrap .dcard { padding: 14px 14px 8px; }
+
+/* type: one title size, one body size, for every section */
+.cflow .slide:not(.title-slide) h2, .cflow .slide:not(.title-slide) h2.one-line, .cflow .tpl-head h2, .cflow .insights h2 {
+  font-size: 24px; line-height: 1.2; white-space: normal; max-width: none; margin: 0 0 12px;
+}
+.cflow .setting-wrap h2 { width: auto; left: 0; transform: none; text-align: left !important; margin-bottom: 20px; }   /* the slide version centres it inline */
+.cflow .slide:not(.title-slide) .lede, .cflow .insights .v { font-size: 15px; line-height: 1.55; max-width: none; }
+.cflow .tpl-head .lede:last-child { margin-bottom: 20px; }
+.cflow .problem { font-size: 20px; text-align: left; margin-top: 20px; }
+
+/* cards (Setting, Real World): one row of three, all the same height; on Setting the diagram is centred in the space
+   above its caption */
+.cflow .setting-wrap .diagrams { align-items: stretch; column-gap: 16px; }
+.cflow .setting-wrap .dcard { display: flex; flex-direction: column; padding: 14px 14px 8px; }
+.cflow .setting-wrap .dcard:hover { transform: none; }
 .cflow .setting-wrap .dcard h3 { font-size: 14px; padding-right: 64px; }
 .cflow .setting-wrap .dcard .sbtn { transform: scale(.88); transform-origin: top right; }
-.cflow .problem { font-size: 20px; }
+.cflow #dgDSRL, .cflow #dgDSBC, .cflow #dgBPTT { flex: 1; display: flex; align-items: center; }
+.cflow .setting-wrap .dg { height: auto; }
+
+/* figures: a fixed 250px frame (the slides' frame on a large screen, without the screen-height cap), so every chart is
+   drawn at the same scale and its text at the same size; notes take only the lines they need */
+.cflow .fig-main { height: min(calc(100cqw / var(--ar, 1.6)), 250px); }
+.cflow .build .cap { min-height: 0; }

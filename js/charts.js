@@ -776,7 +776,7 @@ window.SLIDES = {};
   SLIDES.dsbc = {
     async init() {
       const d = await load("goal_dsbc");
-      bD = barChart(document.getElementById("barsDSBC"), { groups: d.bars, W: 1460, maxBar: 37, yMax: 1.06, yTicks: [0, .25, .5, .75, 1], rotate: true, sepBeforeLast: true });   // same height and scale as the BPTT bars, so bars render at the same width
+      bD = barChart(document.getElementById("barsDSBC"), { groups: d.bars, W: document.documentElement.classList.contains("cflow") ? 1216 : 1460, maxBar: 37, yMax: 1.06, yTicks: [0, .25, .5, .75, 1], rotate: true, sepBeforeLast: true });   // same height and scale as the BPTT bars, so bars render at the same width (W scaled to the 800px column on the continuous page)
     },
     async enter() { await load("goal_dsbc"); },
     build() { bD.play(); },
