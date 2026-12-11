@@ -496,8 +496,17 @@ h1, h2 { text-wrap: balance; }
 .cflow .arrow, .cflow .hint { display: none; }
 .cflow .btn .ic.go { rotate: 90deg; }
 .cflow { scroll-padding-top: var(--nav-h); }   /* jumps to a section stop below the nav */
-/* sections are as tall as their content, with a modest gap between them; only the intro fills the screen */
+/* sections are as tall as their content; only the intro fills the screen. Each section after the intro opens with a thin
+   divider that carries its number and name, as in the nav */
+.cflow .track { counter-reset: sec; }
+.cflow .slide { counter-increment: sec; --line-l: max(16px, calc(50% - 480px)); }
+.cflow .slide:not(.title-slide)::before, .cflow .slide:not(.title-slide)::after { position: absolute; top: 14px; z-index: 1; }
+.cflow .slide:not(.title-slide)::before {
+  content: counter(sec, decimal-leading-zero) "\2002" attr(data-title); left: var(--line-l); padding-right: 12px; background: var(--bg);
+  font-family: "Geist Mono", monospace; font-size: 10.5px; line-height: 1; color: var(--faint); transition: background .4s;
+}
+.cflow .slide:not(.title-slide)::after { content: ""; left: var(--line-l); right: var(--line-l); top: 19px; height: 1px; background: var(--hair); z-index: 0; }
+.cflow .slide, .cflow .slide.tpl, .cflow .slide.wide { padding-top: 52px; padding-bottom: 16px; }
 @media (min-width: 961px) {
-  .cflow .slide, .cflow .slide.tpl { padding-top: 56px; padding-bottom: 56px; }
-  .cflow .slide.title-slide { min-height: 100vh; padding-top: max(calc(var(--nav-h) + 16px), clamp(28px, 4vh, 56px)); }
+  .cflow .slide.title-slide { min-height: 100vh; padding-top: max(calc(var(--nav-h) + 16px), clamp(28px, 4vh, 56px)); padding-bottom: 32px; }
 }
