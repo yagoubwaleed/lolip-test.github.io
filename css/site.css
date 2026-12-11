@@ -489,7 +489,7 @@ h1, h2 { text-wrap: balance; }
    screen; every section after it sits in one centred column, so titles, text and figures share both edges */
 .cflow, .cflow body { height: auto; }
 .cflow body { overflow-x: hidden; overflow-y: auto; }
-.cflow { scroll-padding-top: var(--nav-h); --col: 880px; --edge: max(16px, calc((100% - var(--col)) / 2)); }
+.cflow { scroll-padding-top: var(--nav-h); --col: 800px; --edge: max(16px, calc((100% - var(--col)) / 2)); }
 .cflow .deck { position: static; overflow: visible; }
 .cflow .track { display: block; height: auto; transform: none !important; transition: none; }
 .cflow .slide, .cflow .slide.wide { width: 100%; max-width: none; height: auto; overflow: visible; }
@@ -506,3 +506,12 @@ h1, h2 { text-wrap: balance; }
   .cflow .problem { text-align: left; }
   .cflow .lede, .cflow .tpl-head .lede, .cflow .tpl-head h2, .cflow .insights .v { max-width: none; }   /* text runs the full column, like the figures */
 }
+/* continuous page: smaller type than the slides, sized for reading down a page */
+.cflow .slide:not(.title-slide) h2, .cflow .slide:not(.title-slide) h2.one-line { font-size: 24px; line-height: 1.15; }
+.cflow .slide:not(.title-slide) .lede, .cflow .insights .v { font-size: 15px; }
+.cflow .setting-wrap .dg { height: auto; }   /* the diagram's own aspect ratio, so no empty band above the caption */
+.cflow .setting-wrap .diagrams { column-gap: 16px; }
+.cflow .setting-wrap .dcard { padding: 14px 14px 8px; }
+.cflow .setting-wrap .dcard h3 { font-size: 14px; padding-right: 64px; }
+.cflow .setting-wrap .dcard .sbtn { transform: scale(.88); transform-origin: top right; }
+.cflow .problem { font-size: 20px; }
