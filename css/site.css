@@ -504,4 +504,5 @@ h1, h2 { text-wrap: balance; }
   .cflow .tpl-head, .cflow .tpl-body, .cflow .setting-wrap, .cflow .insights { max-width: none; }
   .cflow .setting-wrap h2 { width: auto; left: 0; transform: none; text-align: left !important; white-space: normal; }   /* the slide version centres it inline */
   .cflow .problem { text-align: left; }
+  .cflow .lede, .cflow .tpl-head .lede, .cflow .tpl-head h2, .cflow .insights .v { max-width: none; }   /* text runs the full column, like the figures */
 }
