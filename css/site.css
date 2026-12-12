@@ -504,7 +504,7 @@ h1, h2 { text-wrap: balance; }
 /* rhythm: 28px above and below each section; inside a section, title 12px, text 20px, figure */
 .cflow .slide, .cflow .slide.tpl, .cflow .slide.wide { padding-top: 28px; padding-bottom: 28px; }
 @media (min-width: 961px) {
-  .cflow .slide.title-slide { min-height: 100vh; padding-top: max(calc(var(--nav-h) + 16px), clamp(28px, 4vh, 56px)); padding-bottom: 32px; }
+  .cflow .slide.title-slide { min-height: 100vh; padding-top: max(calc(var(--nav-h) + 16px), clamp(28px, 4vh, 56px)); padding-bottom: max(calc(var(--nav-h) + 16px), clamp(28px, 4vh, 56px)); }   /* equal top and bottom: centred on the whole screen */
   .cflow .slide:not(.title-slide), .cflow .slide.tpl:not(.title-slide), .cflow .slide.wide { padding-left: var(--edge); padding-right: var(--edge); }
   .cflow .tpl-head, .cflow .tpl-body, .cflow .setting-wrap, .cflow .insights { max-width: none; }
 }
